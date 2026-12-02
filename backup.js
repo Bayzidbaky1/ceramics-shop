@@ -5,10 +5,10 @@ const { bad } = require('./auth');
 const TABLES = [
   ['drops', ['id', 'name', 'starts_at']],
   ['categories', ['name']],
-  ['products', ['id', 'drop_id', 'name', 'artisan', 'price_cents', 'stock', 'image', 'image_type']],
+  ['products', ['id', 'drop_id', 'name', 'artisan', 'price_cents', 'stock', 'image', 'image_type', 'fragile']],
   ['customers', ['id', 'name', 'email']],
   ['users', ['id', 'name', 'email', 'password_hash', 'created_at']],
-  ['orders', ['id', 'customer_id', 'total_cents', 'status', 'created_at', 'user_id', 'payment_method', 'payment_status', 'card_brand', 'card_last4']],
+  ['orders', ['id', 'customer_id', 'total_cents', 'status', 'created_at', 'user_id', 'payment_method', 'payment_status', 'card_brand', 'card_last4', 'delivery_method']],
   ['order_items', ['order_id', 'product_id', 'qty', 'price_cents']]
 ];
 const SERIAL = ['drops', 'products', 'customers', 'users', 'orders'];

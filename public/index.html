@@ -74,7 +74,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .pc{display:block;text-decoration:none;background:#fff;border-radius:12px;padding:12px 12px 16px;box-shadow:0 6px 40px rgba(0,0,0,.08)}
 .pc:hover{box-shadow:0 8px 44px rgba(0,0,0,.16)}
-.pimg{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f1f1f1}
+.pimg{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f1f1f1}
 .pimg.tall{aspect-ratio:3/4}
 .pimg img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
@@ -195,6 +195,15 @@ footer{padding:36px 20px 30px}
 .pay{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 14px}
 .pay label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .coL input[type=radio]{width:auto;margin:0}
+.warn{display:flex;gap:12px;align-items:flex-start;background:#fff4e5;border:1px solid #f0b95a;color:#7a4300;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.5;margin:0 0 18px}
+.warn svg{width:26px;height:26px;flex:none;fill:#fff4e5;stroke:#d9480f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.frag{position:absolute;left:8px;top:8px;background:#fff4e5;color:#b45309;border:1px solid #f0b95a;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:500}
+.dopts{display:grid;gap:10px;margin:10px 0 18px}
+.dopt{display:flex;gap:12px;align-items:flex-start;border:1px solid #d6d6d6;border-radius:8px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.dopt:has(input:checked){border-color:#000;background:#fafafa}
+.coL .dopt input{width:auto;margin:4px 0 0;padding:0}
+.dopt small{display:block;color:#7b7b7b;font-size:12px}
+.authf input[type=checkbox],.page input[type=checkbox]{width:auto;height:auto;padding:0;margin:0}
 /* ---------- motion ---------- */
 html{scroll-behavior:smooth}
 #pbar{position:fixed;top:0;left:0;height:3px;width:0;background:#000;z-index:100;opacity:0;pointer-events:none}
@@ -405,7 +414,7 @@ async function load() {
 const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); };
 const stateOf = p => p.stock === 0 ? 'Sold Out' : !live(p.d) ? 'Opens ' + dshort(p.d) : p.stock <= 3 ? 'Almost Sold Out' : '';
 const STARS = '<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
-const card = (p, tall) => `<a class="pc" href="#/product/${p.id}"><div class="pimg${tall ? ' tall' : ''}">${img(p.name)}</div>
+const card = (p, tall) => `<a class="pc" href="#/product/${p.id}"><div class="pimg${tall ? ' tall' : ''}">${img(p.name)}${p.fragile ? '<span class="frag">Fragile</span>' : ''}</div>
   <div class="prow"><b>${esc(p.name)}</b>${STARS}</div><p class="cat">${esc(p.artisan)}</p>
   <div class="prow"><span class="pr">${money(p.price_cents)}</span><span class="red">${stateOf(p)}</span></div></a>`;
 const cdHtml = d => `<div class="cds" data-t="${d.starts_at}">${['Days', 'Hr', 'Mins', 'Sec'].map(l => `<div><b>00</b>${l}</div>`).join('')}</div>`;
@@ -456,6 +465,7 @@ function renderShop() {
   let list = CUR.P.filter(p => (!F.cat || p.artisan === F.cat) && (F.price < 0 || (p.price_cents >= R[F.price][0] && p.price_cents < R[F.price][1])));
   if (F.sort === 'lo') list = [...list].sort((a, b) => a.price_cents - b.price_cents);
   if (F.sort === 'hi') list = [...list].sort((a, b) => b.price_cents - a.price_cents);
+  $('#shophead').innerHTML = `<h1 class="ttl">${esc(F.cat || 'Fashion')}</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; ${F.cat ? '<a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ' + esc(F.cat) : 'Shop'}</p>${list.some(p => p.fragile) ? fragileNote(true) : ''}`;
   $('#shopbody').innerHTML = `<aside class="side"><h3>Filters</h3><h4>Collections</h4>
     <button class="${F.cat ? '' : 'on'}" data-fcat="">All products</button>${cats.map(c => `<button class="${F.cat === c ? 'on' : ''}" data-fcat="${esc(c)}">${esc(c)}</button>`).join('')}
     <h4>Prices</h4><button class="${F.price < 0 ? 'on' : ''}" data-fprice="-1">Any price</button>${L.map((l, i) => `<button class="${F.price === i ? 'on' : ''}" data-fprice="${i}">${l}</button>`).join('')}</aside>
@@ -465,7 +475,7 @@ function renderShop() {
 }
 async function shop(arg) {
   await load(); F = { cat: arg ? decodeURIComponent(arg) : '', price: -1, sort: '' };
-  app.innerHTML = `<div class="wrap"><h1 class="ttl">Fashion</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; Fashion</p><div class="shopg" id="shopbody"></div></div>`;
+  app.innerHTML = `<div class="wrap"><div id="shophead"></div><div class="shopg" id="shopbody"></div></div>`;
   renderShop();
 }
 
@@ -475,7 +485,7 @@ async function product(id) {
   const ok = p.stock > 0 && live(p.d), max = Math.min(5, p.stock);
   const more = [...P.filter(x => x.id !== p.id)].sort((a, b) => (b.artisan === p.artisan) - (a.artisan === p.artisan)).slice(0, 6);
   app.innerHTML = `<div class="wrap"><p class="crumb" style="margin-top:20px"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; <a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ${esc(p.name)}</p>
-    <div class="pdp"><div class="pm">${img(p.name)}</div><div class="pi"><small>Fasco &middot; ${esc(p.artisan)}</small><h1>${esc(p.name)}</h1><p class="price">${money(p.price_cents)}</p>
+    ${p.fragile ? fragileNote() : ''}<div class="pdp"><div class="pm">${img(p.name)}</div><div class="pi"><small>Fasco &middot; ${esc(p.artisan)}</small><h1>${esc(p.name)}</h1><p class="price">${money(p.price_cents)}</p>
     <p class="mut" style="margin:0">${p.stock === 0 ? 'Sold out' : p.stock <= 9 ? `Only ${p.stock} item(s) left in stock!` : `${p.stock} in stock`}</p>
     ${live(p.d) ? '' : `<div class="hurry">This piece is part of the ${esc(p.d.name)} and opens ${esc(dlong(p.d))}.${cdHtml(p.d)}</div>`}
     <div class="row">${ok ? `<div class="qty"><button data-q="-1" aria-label="Fewer">&minus;</button><span id="q">1</span><button data-q="1" aria-label="More">+</button></div><button class="btn" data-addn="${p.id}" data-max="${max}">Add to cart</button>` : `<span class="btn off">${esc(stateOf(p))}</span>`}</div>
@@ -490,7 +500,7 @@ async function cart() {
   const title = '<h1 class="ttl">Shopping Cart</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; Your Shopping Cart</p>';
   if (!c.items.length) { app.innerHTML = `<div class="wrap">${title}<p style="text-align:center">Your cart is empty. Items you add are held for 10 minutes.</p><p style="text-align:center"><a class="btn" href="#/shop">Continue shopping</a></p></div>`; return; }
   app.innerHTML = `<div class="wrap">${title}<p class="mut" style="text-align:center;margin-top:-18px">Held for you: <b id="t"></b></p>
-    <table><tr><th>Product<th>Price<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<div><b>${esc(i.name)}</b><br><button class="lk" data-crm="${i.product_id}">Remove</button></div></div><td>${money(i.price_cents)}<td><div class="qty"><button data-cq="-1" data-pid="${i.product_id}" aria-label="Remove one ${esc(i.name)}">&minus;</button><span aria-live="polite">${i.qty}</span><button data-cq="1" data-pid="${i.product_id}" ${i.stock < 1 ? 'disabled title="No more in stock"' : ''} aria-label="Add one ${esc(i.name)}">+</button></div><td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table>
+    ${c.items.some(i => i.fragile) ? fragileNote(true) : ''}<table><tr><th>Product<th>Price<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<div><b>${esc(i.name)}</b><br><button class="lk" data-crm="${i.product_id}">Remove</button></div></div><td>${money(i.price_cents)}<td><div class="qty"><button data-cq="-1" data-pid="${i.product_id}" aria-label="Remove one ${esc(i.name)}">&minus;</button><span aria-live="polite">${i.qty}</span><button data-cq="1" data-pid="${i.product_id}" ${i.stock < 1 ? 'disabled title="No more in stock"' : ''} aria-label="Add one ${esc(i.name)}">+</button></div><td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table>
     ${ME ? '' : '<p class="mut" style="text-align:center;font-size:12px">Have an account? <a href="#/login" data-after="#/cart">Sign in</a> to keep your cart and see your orders.</p>'}<div class="tot"><p><b>Subtotal</b><b>${money(c.total_cents)}</b></p><p class="mut" style="font-size:12px;justify-content:flex-end">Taxes and shipping are not charged in this demo.</p><a class="btn wide" href="#/checkout">Checkout</a></div></div>`;
   holdTimer(c);
 }
@@ -513,6 +523,9 @@ function holdTimer(c) {
     if (!s) { clearInterval(timer); route(); }
   }, 500);
 }
+// A warning (danger icon + message) for fragile ceramic items
+const fragileNote = short => `<div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>${short ? 'Fragile ceramic items' : 'Fragile ceramic item'}</b><br>${short === 'checkout' ? 'Your order includes a sensitive ceramic item. Please choose how you would like it delivered.' : short ? 'Ceramic items here are sensitive and are delivered carefully. Choose Extra care delivery at checkout.' : 'This ceramic item is sensitive, so it is delivered carefully. At checkout you can choose Extra care delivery.'}</div></div>`;
+const delivTxt = o => o.delivery_method === 'extra_care' ? 'Delivery: extra care (sensitive item)' : 'Delivery: normal';
 const payTxt = o => o.payment_method === 'card' ? `Paid with ${esc(o.card_brand || 'card')} ending ${esc(o.card_last4 || '')} (test payment)` : o.payment_method === 'cod' ? 'Payment: pay on delivery' : 'Payment: not recorded';
 /* Demo payments accept test cards only. The card number never leaves the browser: only the brand and last 4 digits are sent. */
 const TEST_CARDS = ['4242424242424242', '5555555555554444', '378282246310005', '4000056655665556'];
@@ -526,6 +539,9 @@ async function checkout() {
     ${ME ? `<p class="note">Signed in as <b>${esc(ME.name)}</b> (${esc(ME.email)}). This order will appear in your account.</p>`
       : `<p class="mut" style="font-size:12px">Have an account? <a href="#/login" data-after="#/checkout">Sign in</a> to keep track of your orders.</p>
          <input name="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><div class="two"><input name="first" placeholder="First Name" aria-label="First name" autocomplete="given-name"><input name="last" placeholder="Last Name" aria-label="Last name" autocomplete="family-name"></div>`}
+    ${c.items.some(i => i.fragile) ? `<h3>Delivery method</h3>${fragileNote('checkout')}<div class="dopts">
+      <label class="dopt"><input type="radio" name="dm" value="normal" checked><span><b>Normal delivery</b><small>Standard packaging and handling.</small></span></label>
+      <label class="dopt"><input type="radio" name="dm" value="extra_care"><span><b>Extra care delivery</b><small>For sensitive items. Extra padding and careful handling.</small></span></label></div>` : ''}
     <h3>Payment</h3>
     <div class="pay"><label><input type="radio" name="pm" value="card" checked> Credit card (test mode)</label><label><input type="radio" name="pm" value="cod"> Pay on delivery</label></div>
     <div id="cardbox"><p class="note">Test mode: use card <b>4242 4242 4242 4242</b>, any future date and any 3-digit code. Real cards are not accepted and nothing is charged.</p>
@@ -533,9 +549,10 @@ async function checkout() {
       <div class="two"><input id="cx" autocomplete="off" placeholder="MM / YY" aria-label="Expiry date" maxlength="7"><input id="cc" inputmode="numeric" autocomplete="off" placeholder="Security code" aria-label="Security code" maxlength="4"></div></div>
     <p class="err" id="ferr" role="alert"></p><button class="btn wide">Pay now</button></form>
     <aside class="coR">${c.items.map(i => `<div class="item" style="margin-bottom:12px">${img(i.name)}<div style="flex:1"><b>${esc(i.name)}</b><div class="mut">Qty ${i.qty}</div></div><span>${money(i.price_cents * i.qty)}</span></div>`).join('')}
-    <div class="line"><span class="mut">Subtotal</span><span>${money(c.total_cents)}</span></div><div class="line"><span class="mut">Shipping</span><span>Free</span></div><div class="line"><b>Total</b><b>${money(c.total_cents)}</b></div></aside></div></div>`;
+    <div class="line"><span class="mut">Subtotal</span><span>${money(c.total_cents)}</span></div><div class="line"><span class="mut">Shipping</span><span id="shipv">Free</span></div><div class="line"><b>Total</b><b>${money(c.total_cents)}</b></div></aside></div></div>`;
   holdTimer(c);
   document.querySelectorAll('input[name=pm]').forEach(r => r.onchange = () => { $('#cardbox').style.display = r.value === 'card' && r.checked ? '' : 'none'; });
+  document.querySelectorAll('input[name=dm]').forEach(r => r.onchange = () => { $('#shipv').textContent = r.value === 'extra_care' ? 'Free, extra care' : 'Free'; });
   $('#cn').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim(); };
   $('#cx').oninput = e => { const v = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = v.length > 2 ? v.slice(0, 2) + ' / ' + v.slice(2) : v; };
   $('#f').onsubmit = async e => {
@@ -555,7 +572,7 @@ async function checkout() {
       $('#cn').value = ''; $('#cc').value = '';
     }
     try {
-      const body = { cartId, payment }; if (!ME) { body.name = `${f.first} ${f.last}`.trim(); body.email = f.email; }
+      const body = { cartId, payment, delivery: f.dm || 'normal' }; if (!ME) { body.name = `${f.first} ${f.last}`.trim(); body.email = f.email; }
       const r = await api('/checkout', { method: 'POST', body }); location.hash = '#/order/' + r.orderId;
     } catch (err) { fail(err.message); }
   };
@@ -587,7 +604,7 @@ async function account() {
   const [orders, c] = await Promise.all([api('/me/orders'), api('/cart/' + cartId)]);
   app.innerHTML = `<div class="wrap"><h1 class="ttl">My Account</h1><p class="crumb">Signed in as ${esc(ME.name)} (${esc(ME.email)})</p>
     <h2 class="sec2">My cart</h2>${c.items.length ? `<table><tr><th>Product<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<b>${esc(i.name)}</b></div><td>${i.qty}<td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table><a class="btn" href="#/cart">Go to cart</a>` : '<p class="mut">Your cart is empty. Items you add are held for 10 minutes.</p>'}
-    <h2 class="sec2">My orders</h2>${orders.length ? orders.map(o => `<div class="ord"><div class="ordh"><b>Order #${o.id}</b><span class="mut">${esc(new Date(o.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }))}</span><span>Status: ${esc(o.status)}</span><span>${payTxt(o)}</span><b>${money(o.total_cents)}</b></div>
+    <h2 class="sec2">My orders</h2>${orders.length ? orders.map(o => `<div class="ord"><div class="ordh"><b>Order #${o.id}</b><span class="mut">${esc(new Date(o.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }))}</span><span>Status: ${esc(o.status)}</span><span>${payTxt(o)}</span><span>${delivTxt(o)}</span><b>${money(o.total_cents)}</b></div>
       ${o.items.map(i => `<div class="item">${img(i.name)}<div style="flex:1"><b>${esc(i.name)}</b><div class="mut">Qty ${i.qty}</div></div><span>${money(i.price_cents * i.qty)}</span></div>`).join('')}</div>`).join('') : '<p class="mut">You have not placed any orders yet.</p>'}
     <p style="margin-top:30px"><button class="btn alt" id="so">Sign out</button></p></div>`;
   $('#so').onclick = async () => { try { await api('/auth/logout', { method: 'POST' }); } catch { } setMe(null); renderAuth(); toast('You are signed out.'); location.hash = '#/'; };
@@ -603,7 +620,7 @@ async function help() {
 
 async function order(id) {
   const o = await api('/orders/' + id);
-  app.innerHTML = `<div class="page"><h2 class="sec2">Thank you, ${esc(o.name)}.</h2><p>Order #${o.id}. Status: <b>${esc(o.status)}</b></p><p>${payTxt(o)}</p>
+  app.innerHTML = `<div class="page"><h2 class="sec2">Thank you, ${esc(o.name)}.</h2><p>Order #${o.id}. Status: <b>${esc(o.status)}</b></p><p>${payTxt(o)}</p><p>${delivTxt(o)}</p>
     <table>${o.items.map(i => `<tr><td>${i.qty} x ${esc(i.name)}<td>${money(i.price_cents * i.qty)}</tr>`).join('')}</table><p><b>Total ${money(o.total_cents)}</b></p></div>`;
 }
 
@@ -633,6 +650,7 @@ async function admin() {
       <div class="two"><label>Price (USD)<input name="price" type="number" min="0.01" step="0.01" required placeholder="29.90"></label><label>Stock<input name="stock" type="number" min="0" step="1" value="10" required></label></div>
       <label>Launch (drop)<select name="drop_id" required>${dropOpts}</select></label>
       <label>Product image<input id="npimg" type="file" accept="image/*" required></label><img id="pv" alt="Preview of the new product" style="display:none;max-width:160px;border-radius:8px;margin:0 0 12px">
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="fragile" id="npfrag"> Fragile ceramic item (shows a warning and offers Extra care delivery)</label>
       <p class="err" id="nperr" role="alert"></p><button class="btn">Add product</button></form>
     <details style="max-width:640px;margin-bottom:10px"><summary>Add a launch (drop)</summary>
       <form id="nd" class="authf" style="margin:12px 0 0;max-width:640px"><label>Launch name<input name="name" required maxlength="80" placeholder="e.g. Winter Collection"></label>
@@ -643,9 +661,10 @@ async function admin() {
     <p class="mut" style="font-size:12px;margin-top:-6px">To rename, change the name and press Enter or click away. Its products move to the new name. A category can only be deleted when it has no products.</p>
     <h2 class="sec2">Revenue per launch</h2>
     <table><tr><th>Launch<th>Units<th>Revenue<th>Est. running cost<th>Est. profit</tr>${s.drops.map(d => `<tr><td>${esc(d.name)}<td>${d.units}<td>${money(d.revenue_cents)}<td>${money(s.cost_per_drop_cents)}<td>${money(d.revenue_cents - s.cost_per_drop_cents)}</tr>`).join('')}</table>
-    <h2 class="sec2">Products and stock</h2><table><tr><th>Item<th>Category<th>Launch<th>Price<th>In stock<th></tr>${s.products.map(p => `<tr><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td>${esc(p.drop)}<td>${money(p.price_cents)}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
-    <h2 class="sec2">Recent orders</h2><table><tr><th>Order<th>Customer<th>Total<th>Payment<th>Status</tr>${s.orders.map(o => `<tr><td>#${o.id}<td>${esc(o.email)}<td>${money(o.total_cents)}<td>${esc(o.payment_status || 'not recorded')}<td><select data-status="${o.id}" aria-label="Status for order ${o.id}">${['confirmed', 'packed', 'shipped'].map(x => `<option ${x === o.status ? 'selected' : ''}>${x}`).join('')}</select></tr>`).join('')}</table></div>`;
+    <h2 class="sec2">Products and stock</h2><table><tr><th>Item<th>Category<th>Launch<th>Price<th>In stock<th>Fragile<th></tr>${s.products.map(p => `<tr><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td>${esc(p.drop)}<td>${money(p.price_cents)}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><input type="checkbox" data-frag="${p.id}" ${p.fragile ? 'checked' : ''} aria-label="Fragile: ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
+    <h2 class="sec2">Recent orders</h2><table><tr><th>Order<th>Customer<th>Total<th>Payment<th>Delivery<th>Status</tr>${s.orders.map(o => `<tr><td>#${o.id}<td>${esc(o.email)}<td>${money(o.total_cents)}<td>${esc(o.payment_status || 'not recorded')}<td>${o.delivery_method === 'extra_care' ? '<b style="color:#b45309">Extra care</b>' : 'Normal'}<td><select data-status="${o.id}" aria-label="Status for order ${o.id}">${['confirmed', 'packed', 'shipped'].map(x => `<option ${x === o.status ? 'selected' : ''}>${x}`).join('')}</select></tr>`).join('')}</table></div>`;
   let photo = '';
+  $('#np input[name=category]').oninput = e => { if (/ceramic/i.test(e.target.value)) $('#npfrag').checked = true; };
   $('#npimg').onchange = async e => {
     const pv = $('#pv'); photo = ''; pv.style.display = 'none'; $('#nperr').textContent = '';
     try { photo = await prepImage(e.target.files[0]); pv.src = photo; pv.style.display = 'block'; } catch (err) { $('#nperr').textContent = err.message; }
@@ -654,7 +673,7 @@ async function admin() {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)), er = $('#nperr'); er.textContent = '';
     if (!photo) { er.textContent = 'Add a product image.'; return; }
     try {
-      const r = await api('/admin/products', { method: 'POST', body: { name: f.name, category: f.category, price: f.price, stock: f.stock, drop_id: f.drop_id, image: photo } });
+      const r = await api('/admin/products', { method: 'POST', body: { name: f.name, category: f.category, price: f.price, stock: f.stock, drop_id: f.drop_id, image: photo, fragile: !!f.fragile } });
       toast('Product added. It is now in the store.'); location.hash = '#/product/' + r.id;
     } catch (err) { er.textContent = err.message; }
   };
@@ -809,6 +828,7 @@ document.addEventListener('change', async e => {
       const to = t.value.trim();
       if (to && to !== t.dataset.catold) { await api('/admin/categories', { method: 'PATCH', body: { from: t.dataset.catold, to } }); toast('Category renamed.'); route(); } else t.value = t.dataset.catold;
     }
+    if (t.dataset.frag) { await api('/admin/products/' + t.dataset.frag + '/fragile', { method: 'PATCH', body: { fragile: t.checked } }); toast('Updated.'); }
     if (t.dataset.pcat) { await api('/admin/products/' + t.dataset.pcat + '/category', { method: 'PATCH', body: { category: t.value } }); toast('Category updated.'); route(); }
     if (t.dataset.stock) await api('/admin/products/' + t.dataset.stock, { method: 'PATCH', body: { stock: +t.value } });
     if (t.dataset.status) await api('/admin/orders/' + t.dataset.status, { method: 'PATCH', body: { status: t.value } });

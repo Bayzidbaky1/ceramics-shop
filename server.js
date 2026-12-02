@@ -78,7 +78,7 @@ app.post('/api/auth/logout', wrap(async (q, r) => {
 app.get('/api/auth/me', (q, r) => r.json({ user: q.user }));
 
 app.get('/api/me/orders', needUser, wrap(async (q, r) => {
-  const o = (await pool.query('SELECT id, status, total_cents, created_at, payment_method, payment_status, card_brand, card_last4 FROM orders WHERE user_id = $1 ORDER BY id DESC', [q.user.id])).rows;
+  const o = (await pool.query('SELECT id, status, total_cents, created_at, payment_method, payment_status, card_brand, card_last4, delivery_method FROM orders WHERE user_id = $1 ORDER BY id DESC', [q.user.id])).rows;
   const it = o.length ? (await pool.query('SELECT oi.order_id, p.name, oi.qty, oi.price_cents FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ANY($1)', [o.map(x => x.id)])).rows : [];
   r.json(o.map(x => ({ ...x, items: it.filter(i => i.order_id === x.id) })));
 }));
@@ -88,7 +88,7 @@ app.get('/api/health', (q, r) => r.json({ ok: true }));
 app.get('/api/drops', wrap(async (q, r) => {
   await sweep();
   const d = await pool.query('SELECT * FROM drops ORDER BY starts_at DESC');
-  const p = await pool.query('SELECT id, drop_id, name, artisan, price_cents, stock FROM products ORDER BY id');
+  const p = await pool.query('SELECT id, drop_id, name, artisan, price_cents, stock, fragile FROM products ORDER BY id');
   r.json(d.rows.map(x => ({ ...x, products: p.rows.filter(y => y.drop_id === x.id) })));
 }));
 
@@ -122,7 +122,7 @@ app.post('/api/cart/:cart/remove', wrap(async (q, r) => {
 
 app.get('/api/cart/:cart', wrap(async (q, r) => {
   await tx(releaseExpired);
-  const x = await pool.query(`SELECT p.id product_id, p.name, p.price_cents, p.stock, count(*)::int qty, min(h.expires_at) expires_at
+  const x = await pool.query(`SELECT p.id product_id, p.name, p.price_cents, p.stock, p.fragile, count(*)::int qty, min(h.expires_at) expires_at
     FROM holds h JOIN products p ON p.id = h.product_id WHERE h.cart_id = $1 GROUP BY p.id`, [q.params.cart]);
   r.json({ items: x.rows, total_cents: x.rows.reduce((s, i) => s + i.price_cents * i.qty, 0) });
 }));
@@ -140,10 +140,12 @@ app.post('/api/checkout', wrap(async (q, r) => {
     const held = (await c.query('DELETE FROM holds WHERE cart_id = $1 AND expires_at > now() RETURNING product_id', [cartId])).rows;
     if (!held.length) throw httpErr(400, 'Your cart is empty or the hold has expired');
     const qty = {}; held.forEach(h => qty[h.product_id] = (qty[h.product_id] || 0) + 1);
-    const prices = (await c.query('SELECT id, price_cents FROM products WHERE id = ANY($1)', [Object.keys(qty).map(Number)])).rows;
+    const prices = (await c.query('SELECT id, price_cents, fragile FROM products WHERE id = ANY($1)', [Object.keys(qty).map(Number)])).rows;
+    // Extra care delivery can only be chosen when the cart holds a fragile (ceramic) item
+    const delivery = prices.some(p => p.fragile) && q.body.delivery === 'extra_care' ? 'extra_care' : 'normal';
     const total = prices.reduce((s, p) => s + p.price_cents * qty[p.id], 0);
     const cu = (await c.query('INSERT INTO customers(name, email) VALUES ($1, $2) ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name RETURNING id', [name, email])).rows[0].id;
-    const o = (await c.query('INSERT INTO orders(customer_id, total_cents, user_id, payment_method, payment_status, card_brand, card_last4) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id', [cu, total, q.user ? q.user.id : null, pay.method, pay.status, pay.brand, pay.last4])).rows[0].id;
+    const o = (await c.query('INSERT INTO orders(customer_id, total_cents, user_id, payment_method, payment_status, card_brand, card_last4, delivery_method) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id', [cu, total, q.user ? q.user.id : null, pay.method, pay.status, pay.brand, pay.last4, delivery])).rows[0].id;
     for (const p of prices) await c.query('INSERT INTO order_items(order_id, product_id, qty, price_cents) VALUES ($1, $2, $3, $4)', [o, p.id, qty[p.id], p.price_cents]);
     return o;
   });
@@ -153,7 +155,7 @@ app.post('/api/checkout', wrap(async (q, r) => {
 app.get('/api/orders/:id', wrap(async (q, r) => {
   const id = +q.params.id;
   if (!Number.isInteger(id)) throw httpErr(404, 'Order not found');
-  const o = (await pool.query('SELECT o.id, o.status, o.total_cents, o.user_id, o.payment_method, o.payment_status, o.card_brand, o.card_last4, c.name FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1', [id])).rows[0];
+  const o = (await pool.query('SELECT o.id, o.status, o.total_cents, o.user_id, o.payment_method, o.payment_status, o.card_brand, o.card_last4, o.delivery_method, c.name FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1', [id])).rows[0];
   if (!o || (o.user_id && (!q.user || q.user.id !== o.user_id))) throw httpErr(404, 'Order not found');
   delete o.user_id;
   o.items = (await pool.query('SELECT p.name, oi.qty, oi.price_cents FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = $1', [id])).rows;
@@ -164,8 +166,8 @@ app.get('/api/admin/summary', admin, wrap(async (q, r) => {
   await sweep();
   const drops = await pool.query(`SELECT d.id, d.name, d.starts_at, COALESCE(SUM(oi.qty), 0)::int units, COALESCE(SUM(oi.qty * oi.price_cents), 0)::int revenue_cents
     FROM drops d LEFT JOIN products p ON p.drop_id = d.id LEFT JOIN order_items oi ON oi.product_id = p.id GROUP BY d.id ORDER BY d.starts_at DESC`);
-  const products = await pool.query('SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, d.name AS drop FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id');
-  const orders = await pool.query('SELECT o.id, o.status, o.total_cents, o.created_at, o.payment_status, c.email FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id DESC LIMIT 20');
+  const products = await pool.query('SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, p.fragile, d.name AS drop FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id');
+  const orders = await pool.query('SELECT o.id, o.status, o.total_cents, o.created_at, o.payment_status, o.delivery_method, c.email FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id DESC LIMIT 20');
   // Estimate only: monthly bill divided by drops per month. Set both on the server.
   const cost = (+process.env.MONTHLY_COST_USD || 86) / (+process.env.DROPS_PER_MONTH || 4);
   const categories = (await pool.query('SELECT c.name, count(p.id)::int AS products FROM (SELECT name FROM categories UNION SELECT artisan FROM products) c LEFT JOIN products p ON p.artisan = c.name GROUP BY c.name ORDER BY c.name')).rows;
@@ -214,7 +216,7 @@ app.post('/api/admin/products', admin, wrap(async (q, r) => {
   const img = A.readImage(q.body.image);
   if ((await pool.query(`SELECT 1 FROM products WHERE ${SLUG} = $1`, [A.slugOf(name)])).rowCount) throw httpErr(409, 'A product with this title already exists');
   try {
-    const x = await pool.query('INSERT INTO products(drop_id, name, artisan, price_cents, stock, image, image_type) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id', [dropId, name, category, price, stock, img.buf, img.type]);
+    const x = await pool.query('INSERT INTO products(drop_id, name, artisan, price_cents, stock, image, image_type, fragile) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id', [dropId, name, category, price, stock, img.buf, img.type, q.body.fragile === true]);
     await pool.query('INSERT INTO categories(name) VALUES ($1) ON CONFLICT DO NOTHING', [category]);
     r.json({ id: x.rows[0].id });
   } catch (e) { if (e.code === '23503') throw httpErr(400, 'That launch does not exist'); throw e; }
@@ -269,6 +271,13 @@ app.post('/api/admin/categories/delete', admin, wrap(async (q, r) => {
   const n = (await pool.query('SELECT count(*)::int AS n FROM products WHERE artisan = $1', [name])).rows[0].n;
   if (n) throw httpErr(409, `${n} product${n > 1 ? 's use' : ' uses'} this category. Move ${n > 1 ? 'them' : 'it'} to another category first.`);
   await pool.query('DELETE FROM categories WHERE name = $1', [name]);
+  r.json({ ok: true });
+}));
+
+app.patch('/api/admin/products/:id/fragile', admin, wrap(async (q, r) => {
+  const id = Number(q.params.id);
+  if (!Number.isInteger(id) || typeof q.body.fragile !== 'boolean') throw httpErr(400, 'Invalid request');
+  await pool.query('UPDATE products SET fragile = $1 WHERE id = $2', [q.body.fragile, id]);
   r.json({ ok: true });
 }));
 
