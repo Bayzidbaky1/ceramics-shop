@@ -6,6 +6,8 @@ app.use('/api/admin/restore', (q, r, n) => q.get('x-admin-key') === (process.env
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static('public'));
 
+// A product is fragile when it is flagged, or when its category is a ceramic one
+const FRAG = (t = '') => `(${t}fragile OR ${t}artisan ILIKE '%ceramic%')`;
 const httpErr = (status, message) => Object.assign(new Error(message), { status });
 const wrap = f => (q, r, n) => f(q, r, n).catch(n);
 async function tx(fn) {
@@ -88,7 +90,7 @@ app.get('/api/health', (q, r) => r.json({ ok: true }));
 app.get('/api/drops', wrap(async (q, r) => {
   await sweep();
   const d = await pool.query('SELECT * FROM drops ORDER BY starts_at DESC');
-  const p = await pool.query('SELECT id, drop_id, name, artisan, price_cents, stock, fragile FROM products ORDER BY id');
+  const p = await pool.query(`SELECT id, drop_id, name, artisan, price_cents, stock, ${FRAG()} AS fragile FROM products ORDER BY id`);
   r.json(d.rows.map(x => ({ ...x, products: p.rows.filter(y => y.drop_id === x.id) })));
 }));
 
@@ -122,7 +124,7 @@ app.post('/api/cart/:cart/remove', wrap(async (q, r) => {
 
 app.get('/api/cart/:cart', wrap(async (q, r) => {
   await tx(releaseExpired);
-  const x = await pool.query(`SELECT p.id product_id, p.name, p.price_cents, p.stock, p.fragile, count(*)::int qty, min(h.expires_at) expires_at
+  const x = await pool.query(`SELECT p.id product_id, p.name, p.price_cents, p.stock, ${FRAG('p.')} AS fragile, count(*)::int qty, min(h.expires_at) expires_at
     FROM holds h JOIN products p ON p.id = h.product_id WHERE h.cart_id = $1 GROUP BY p.id`, [q.params.cart]);
   r.json({ items: x.rows, total_cents: x.rows.reduce((s, i) => s + i.price_cents * i.qty, 0) });
 }));
@@ -140,7 +142,7 @@ app.post('/api/checkout', wrap(async (q, r) => {
     const held = (await c.query('DELETE FROM holds WHERE cart_id = $1 AND expires_at > now() RETURNING product_id', [cartId])).rows;
     if (!held.length) throw httpErr(400, 'Your cart is empty or the hold has expired');
     const qty = {}; held.forEach(h => qty[h.product_id] = (qty[h.product_id] || 0) + 1);
-    const prices = (await c.query('SELECT id, price_cents, fragile FROM products WHERE id = ANY($1)', [Object.keys(qty).map(Number)])).rows;
+    const prices = (await c.query(`SELECT id, price_cents, ${FRAG()} AS fragile FROM products WHERE id = ANY($1)`, [Object.keys(qty).map(Number)])).rows;
     // Extra care delivery can only be chosen when the cart holds a fragile (ceramic) item
     const delivery = prices.some(p => p.fragile) && q.body.delivery === 'extra_care' ? 'extra_care' : 'normal';
     const total = prices.reduce((s, p) => s + p.price_cents * qty[p.id], 0);
@@ -166,7 +168,7 @@ app.get('/api/admin/summary', admin, wrap(async (q, r) => {
   await sweep();
   const drops = await pool.query(`SELECT d.id, d.name, d.starts_at, COALESCE(SUM(oi.qty), 0)::int units, COALESCE(SUM(oi.qty * oi.price_cents), 0)::int revenue_cents
     FROM drops d LEFT JOIN products p ON p.drop_id = d.id LEFT JOIN order_items oi ON oi.product_id = p.id GROUP BY d.id ORDER BY d.starts_at DESC`);
-  const products = await pool.query('SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, p.fragile, d.name AS drop FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id');
+  const products = await pool.query(`SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, ${FRAG('p.')} AS fragile, d.name AS drop FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id`);
   const orders = await pool.query('SELECT o.id, o.status, o.total_cents, o.created_at, o.payment_status, o.delivery_method, c.email FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id DESC LIMIT 20');
   // Estimate only: monthly bill divided by drops per month. Set both on the server.
   const cost = (+process.env.MONTHLY_COST_USD || 86) / (+process.env.DROPS_PER_MONTH || 4);

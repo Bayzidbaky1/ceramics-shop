@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Volkhov:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--head:#484848;--mut:#7b7b7b;--gray:#e0e0e0;--line:#e9e9e9;--red:#dc2626;--serif:"Volkhov",Georgia,"Times New Roman",serif;--sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{--navy:#05264e;--orange:#cc5f1a;--head:#484848;--mut:#7b7b7b;--gray:#e0e0e0;--line:#e9e9e9;--red:#dc2626;--serif:"Volkhov",Georgia,"Times New Roman",serif;--sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#1a1a1a;font:400 14px/1.65 var(--sans)}
 a{color:inherit}
@@ -50,6 +50,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 .sec{padding:70px 0 0}
 .sech{text-align:center;margin-bottom:34px}
 .sech h2{font-size:34px}
+.sech h2::after{content:'';display:block;width:54px;height:3px;margin:12px auto 0;background:var(--orange);border-radius:3px}
 .sech p{max-width:520px;margin:10px auto 0;color:var(--mut);font-size:13px}
 .deals{background:linear-gradient(#fff,#fafafa);padding:80px 0;margin-top:30px}
 .dgrid{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:start}
@@ -223,6 +224,37 @@ body[data-bagging] .pm img,body[data-bagging] .peaky .pl img{opacity:0!important
 .btn.ping::before,.float a.ping::before{content:'';position:absolute;top:7px;right:9px;width:9px;height:9px;border-radius:50%;background:#e11d48;animation:dot 1.8s ease-out forwards}
 @keyframes dot{0%{transform:scale(0)}20%{transform:scale(1.5)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 .bar nav{gap:26px}
+.hold{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:6px auto 26px;padding:10px 22px;border-radius:999px;background:#fff1f1;border:1.5px solid #f4b4b4;color:#b42318;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.hold svg{width:24px;height:24px;flex:none;fill:none;stroke:#dc2626;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hold b{font:700 28px/1 var(--sans);color:#dc2626;font-variant-numeric:tabular-nums;letter-spacing:.5px;min-width:3.4ch;text-align:center}
+.hold.urgent{background:#dc2626;border-color:#dc2626;color:#fff;animation:holdpulse 1s ease-in-out infinite}
+.hold.urgent b{color:#fff}
+.hold.urgent svg{stroke:#fff}
+@keyframes holdpulse{50%{transform:scale(1.05);box-shadow:0 0 0 9px rgba(220,38,38,.2)}}
+.ann{background:var(--navy);color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
+.ann-in{display:inline-block;padding:9px 0;animation:marq 46s linear infinite}
+.ann:hover .ann-in{animation-play-state:paused}
+.ann span{margin:0 26px}
+.ann span::before{content:'\25C6';color:#f08a3c;margin-right:14px;font-size:9px;vertical-align:1px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.craft{margin:6px 0 20px;background:radial-gradient(ellipse at 85% 20%,#12407f 0%,var(--navy) 60%);color:#fff;overflow:hidden}
+.craft-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.craft .kick{margin:0;color:#f4a35e;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.craft h2{color:#fff;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:10px 0 14px}
+.craft p{color:#d6dff0;max-width:34rem}
+.craft-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.btn-o{background:var(--orange);box-shadow:0 10px 24px rgba(204,95,26,.45)}
+.btn.btn-o:hover{background:#e0701f}
+.btn.btn-w{background:#fff;color:var(--navy);box-shadow:none}
+.craft-art{background:#fdf8ee;border-radius:22px;padding:26px;width:100%;max-width:420px;justify-self:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sk{pointer-events:none}
+.sk .pimg,.sk-line,.sk-title{background:linear-gradient(100deg,#eee 30%,#f8f8f8 50%,#eee 70%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:8px}
+.sk-line{height:14px;margin-top:14px}
+.sk-line.s{width:50%}
+.sk-title{height:34px;width:240px;max-width:70%;margin:46px auto 34px}
+@keyframes shim{to{background-position:-200% 0}}
+.bar nav a:not(.btn)::after{background:var(--orange)}
+@media (max-width:900px){.craft-in{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.craft-art{max-width:300px}.hold{font-size:13px;padding:9px 16px}.hold b{font-size:24px}}
 /* ---------- motion ---------- */
 html{scroll-behavior:smooth}
 #pbar{position:fixed;top:0;left:0;height:3px;width:0;background:#000;z-index:100;opacity:0;pointer-events:none}
@@ -305,6 +337,7 @@ input,select{transition:box-shadow .2s,border-color .2s}
 </style>
 </head>
 <body>
+<div class="ann" role="region" aria-label="Announcements"><div class="ann-in"><span>New drops every Saturday at 7 pm</span><span>Items are held in your cart for 10 minutes</span><span>Fragile ceramics can be packed with Extra care</span><span>Handmade ceramics and textiles from independent artisans</span><span>New drops every Saturday at 7 pm</span><span>Items are held in your cart for 10 minutes</span><span>Fragile ceramics can be packed with Extra care</span><span>Handmade ceramics and textiles from independent artisans</span></div></div>
 <header><div class="wrap bar"><a class="logo" href="#/" aria-label="FASCO home"><img src="img/logo-word.png" alt="FASCO"></a><nav><a class="hide" href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Ceramics">Ceramics</a><a href="#/shop/Textiles">Textiles</a><a href="#/help">Support</a><span id="auth"></span><a class="hide" href="#/admin">Admin</a><a class="btn" href="#/cart" style="padding:10px 22px">Cart (<span id="n">0</span>)</a></nav></div></header>
 <main id="app"></main>
 <section class="news"><img src="img/news-left.jpg" alt="Model in a mustard coat"><div class="ncard"><h2>Subscribe To Our Newsletter</h2><p>Hear about new drops, sales and restocks before everyone else.</p><input id="nm" type="email" placeholder="michael@ymail.com" aria-label="Email address"><button class="btn" id="nb">Subscribe Now</button></div><img src="img/news-right.jpg" alt="Model in a grey oversized blazer"></section>
@@ -466,12 +499,18 @@ function renderArr() {
     <div class="cards">${CUR.P.filter(p => p.artisan === ARR).slice(0, 6).map(p => card(p)).join('')}</div>
     <div class="more"><a class="btn" href="#/shop/${encodeURIComponent(ARR)}">View More</a></div>`;
 }
+const skel = (n, tall) => `<div class="wrap"><div class="sk-title"></div><div class="cards">${Array.from({ length: n }, () => `<div class="pc sk"><div class="pimg${tall ? ' tall' : ''}"></div><div class="sk-line"></div><div class="sk-line s"></div></div>`).join('')}</div></div>`;
 async function home() {
+  app.innerHTML = skel(6);
   const { P, next } = await load();
   const dl = P.filter(p => p.artisan === 'Discount Deals');
   app.innerHTML = `<section class="wrap hero"><div class="ht"><img src="img/hero-left.jpg" alt="Model sitting on a wooden box"></div>
     <div class="hc"><img src="img/hero-group.jpg" alt="Four models in black and white outfits"><div class="hx"><h1>ULTIMATE</h1><span class="sale">SALE</span><small>NEW COLLECTION</small><a class="btn" href="#/shop">SHOP NOW</a></div><img src="img/hero-pink.jpg" alt="Two smiling models on a pink backdrop"></div>
     <div class="ht"><img src="img/hero-right.jpg" alt="Model on a stool in a rust sweater"></div></section>
+    <section class="craft"><div class="wrap craft-in"><div class="craft-txt"><p class="kick">Ceramics &amp; Textiles</p><h2>Handmade by independent artisans, delivered with care</h2>
+      <p>Every piece is made in small batches and released in limited Saturday drops. Fragile ceramics can be packed with Extra care.</p>
+      <div class="craft-cta"><a class="btn btn-o" href="#/shop/Ceramics">Shop ceramics</a><a class="btn btn-w" href="#/shop/Textiles">Shop textiles</a></div></div>
+      <img class="craft-art" src="img/logo-mark.png" alt="FASCO emblem: a shopping bag with a blue and white vase and folded textiles"></div></section>
     ${dl.length ? deals('Deals Of The Month', 'Hand-picked pieces at launch prices. Add them to your cart and we will hold them for 10 minutes while you check out.', dl, next) : ''}
     <section class="wrap sec"><div class="sech"><h2>New Arrivals</h2><p>Fresh pieces from every launch. Stock is limited, so when a piece is gone, it is gone.</p></div><div id="arr"></div></section>
     ${peaky(P)}${features()}
@@ -485,7 +524,7 @@ function renderShop() {
   let list = CUR.P.filter(p => (!F.cat || p.artisan === F.cat) && (F.price < 0 || (p.price_cents >= R[F.price][0] && p.price_cents < R[F.price][1])));
   if (F.sort === 'lo') list = [...list].sort((a, b) => a.price_cents - b.price_cents);
   if (F.sort === 'hi') list = [...list].sort((a, b) => b.price_cents - a.price_cents);
-  $('#shophead').innerHTML = `<h1 class="ttl">${esc(F.cat || 'Fashion')}</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; ${F.cat ? '<a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ' + esc(F.cat) : 'Shop'}</p>${/ceramic/i.test(F.cat) || list.some(p => p.fragile) ? fragileNote(true) : ''}`;
+  $('#shophead').innerHTML = `<h1 class="ttl">${esc(F.cat || 'Fashion')}</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; ${F.cat ? '<a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ' + esc(F.cat) : 'Shop'}</p>${/ceramic/i.test(F.cat) || list.some(p => p.fragile) ? fragileNote(true) + xcBox() : ''}`;
   $('#shopbody').innerHTML = `<aside class="side"><h3>Filters</h3><h4>Collections</h4>
     <button class="${F.cat ? '' : 'on'}" data-fcat="">All products</button>${cats.map(c => `<button class="${F.cat === c ? 'on' : ''}" data-fcat="${esc(c)}">${esc(c)}</button>`).join('')}
     <h4>Prices</h4><button class="${F.price < 0 ? 'on' : ''}" data-fprice="-1">Any price</button>${L.map((l, i) => `<button class="${F.price === i ? 'on' : ''}" data-fprice="${i}">${l}</button>`).join('')}</aside>
@@ -494,6 +533,7 @@ function renderShop() {
   $('#sort').onchange = e => { F.sort = e.target.value; renderShop(); swap('#shopbody .cards'); };
 }
 async function shop(arg) {
+  app.innerHTML = skel(6, true);
   await load(); const want = arg ? decodeURIComponent(arg) : '';
   F = { cat: [...new Set(CUR.P.map(p => p.artisan))].find(c => c.toLowerCase() === want.toLowerCase()) || want, price: -1, sort: '' };
   app.innerHTML = `<div class="wrap"><div id="shophead"></div><div class="shopg" id="shopbody"></div></div>`;
@@ -501,6 +541,7 @@ async function shop(arg) {
 }
 
 async function product(id) {
+  app.innerHTML = skel(3, true);
   const { P, next } = await load(), p = P.find(x => x.id == id);
   if (!p) { app.innerHTML = '<div class="page"><p class="err">We could not find that product.</p><p><a href="#/shop">Back to the shop</a></p></div>'; return; }
   const ok = p.stock > 0 && live(p.d), max = Math.min(5, p.stock);
@@ -520,7 +561,7 @@ async function cart() {
   setCount(c.items.reduce((n, i) => n + i.qty, 0));
   const title = '<h1 class="ttl">Shopping Cart</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; Your Shopping Cart</p>';
   if (!c.items.length) { app.innerHTML = `<div class="wrap">${title}<p style="text-align:center">Your cart is empty. Items you add are held for 10 minutes.</p><p style="text-align:center"><a class="btn" href="#/shop">Continue shopping</a></p></div>`; return; }
-  app.innerHTML = `<div class="wrap">${title}<p class="mut" style="text-align:center;margin-top:-18px">Held for you: <b id="t"></b></p>
+  app.innerHTML = `<div class="wrap">${title}<div class="hold" role="timer" style="margin-top:-18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Your items are held for</span><b id="t">10:00</b><span>min</span></div>
     ${c.items.some(i => i.fragile) ? fragileNote(true) + xcBox() : ''}<table><tr><th>Product<th>Price<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<div><b>${esc(i.name)}</b><br><button class="lk" data-crm="${i.product_id}">Remove</button></div></div><td>${money(i.price_cents)}<td><div class="qty"><button data-cq="-1" data-pid="${i.product_id}" aria-label="Remove one ${esc(i.name)}">&minus;</button><span aria-live="polite">${i.qty}</span><button data-cq="1" data-pid="${i.product_id}" ${i.stock < 1 ? 'disabled title="No more in stock"' : ''} aria-label="Add one ${esc(i.name)}">+</button></div><td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table>
     ${ME ? '' : '<p class="mut" style="text-align:center;font-size:12px">Have an account? <a href="#/login" data-after="#/cart">Sign in</a> to keep your cart and see your orders.</p>'}<div class="tot"><p><b>Subtotal</b><b>${money(c.total_cents)}</b></p><p class="mut" style="font-size:12px;justify-content:flex-end">Taxes and shipping are not charged in this demo.</p><a class="btn wide" href="#/checkout">Checkout</a></div></div>`;
   holdTimer(c);
@@ -537,12 +578,14 @@ async function cartAct(pid, delta) {
 }
 function holdTimer(c) {
   const end = new Date(c.items.map(i => i.expires_at).sort()[0]);
-  timer = setInterval(() => {
+  const upd = () => {
     const el = $('#t'); if (!el) return clearInterval(timer);
     const s = Math.max(0, Math.round((end - Date.now()) / 1000));
     el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    if (!s) { clearInterval(timer); route(); }
-  }, 500);
+    el.parentElement.classList.toggle('urgent', s <= 120);   // the last two minutes: solid red and pulsing
+    if (!s) { clearInterval(timer); toast('Your 10 minutes are over, so the items went back on sale.'); route(); }
+  };
+  upd(); timer = setInterval(upd, 500);
 }
 // A warning (danger icon + message) for fragile ceramic items
 const fragileNote = mode => `<div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>${mode ? 'Fragile ceramic items' : 'Fragile ceramic item'}</b><br>${mode === 'checkout' ? 'Your order includes a sensitive ceramic item. Tick the box below if you would like Extra care delivery.' : mode ? 'Ceramic items are sensitive and are delivered carefully. When you order, tick the Extra care delivery box.' : 'This ceramic item is sensitive, so it is delivered carefully. Tick Extra care delivery when you order it.'}</div></div>`;
@@ -558,7 +601,7 @@ const brandOf = n => /^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Maste
 async function checkout() {
   const c = await api('/cart/' + cartId); clearInterval(timer);
   if (!c.items.length) { location.hash = '#/cart'; return; }
-  app.innerHTML = `<div class="wrap"><h1 class="ttl">FASCO Demo Checkout</h1><p class="crumb">Held for you: <b id="t"></b></p><div class="co">
+  app.innerHTML = `<div class="wrap"><h1 class="ttl">FASCO Demo Checkout</h1><div class="hold" role="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Your items are held for</span><b id="t">10:00</b><span>min</span></div><div class="co">
     <form id="f" class="coL" novalidate><h3>Contact</h3>
     ${ME ? `<p class="note">Signed in as <b>${esc(ME.name)}</b> (${esc(ME.email)}). This order will appear in your account.</p>`
       : `<p class="mut" style="font-size:12px">Have an account? <a href="#/login" data-after="#/checkout">Sign in</a> to keep track of your orders.</p>
@@ -682,7 +725,7 @@ async function admin() {
     <p class="mut" style="font-size:12px;margin-top:-6px">To rename, change the name and press Enter or click away. Its products move to the new name. A category can only be deleted when it has no products.</p>
     <h2 class="sec2">Revenue per launch</h2>
     <table><tr><th>Launch<th>Units<th>Revenue<th>Est. running cost<th>Est. profit</tr>${s.drops.map(d => `<tr><td>${esc(d.name)}<td>${d.units}<td>${money(d.revenue_cents)}<td>${money(s.cost_per_drop_cents)}<td>${money(d.revenue_cents - s.cost_per_drop_cents)}</tr>`).join('')}</table>
-    <h2 class="sec2">Products and stock</h2><table><tr><th>Item<th>Category<th>Launch<th>Price<th>In stock<th>Fragile<th></tr>${s.products.map(p => `<tr><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td>${esc(p.drop)}<td>${money(p.price_cents)}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><input type="checkbox" data-frag="${p.id}" ${p.fragile ? 'checked' : ''} aria-label="Fragile: ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
+    <h2 class="sec2">Products and stock</h2><table><tr><th>Item<th>Category<th>Launch<th>Price<th>In stock<th>Fragile<th></tr>${s.products.map(p => `<tr><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td>${esc(p.drop)}<td>${money(p.price_cents)}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><input type="checkbox" data-frag="${p.id}" ${p.fragile ? 'checked' : ''} ${/ceramic/i.test(p.category) ? 'disabled title="Items in a Ceramics category are always fragile"' : ''} aria-label="Fragile: ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
     <h2 class="sec2">Recent orders</h2><table><tr><th>Order<th>Customer<th>Total<th>Payment<th>Delivery<th>Status</tr>${s.orders.map(o => `<tr><td>#${o.id}<td>${esc(o.email)}<td>${money(o.total_cents)}<td>${esc(o.payment_status || 'not recorded')}<td>${o.delivery_method === 'extra_care' ? '<b style="color:#b45309">Extra care</b>' : 'Normal'}<td><select data-status="${o.id}" aria-label="Status for order ${o.id}">${['confirmed', 'packed', 'shipped'].map(x => `<option ${x === o.status ? 'selected' : ''}>${x}`).join('')}</select></tr>`).join('')}</table></div>`;
   let photo = '';
   $('#np input[name=category]').oninput = e => { if (/ceramic/i.test(e.target.value)) $('#npfrag').checked = true; };
