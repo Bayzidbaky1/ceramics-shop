@@ -90,21 +90,24 @@ app.get('/api/health', (q, r) => r.json({ ok: true }));
 app.get('/api/drops', wrap(async (q, r) => {
   await sweep();
   const d = await pool.query('SELECT * FROM drops ORDER BY starts_at DESC');
-  const p = await pool.query(`SELECT id, drop_id, name, artisan, price_cents, stock, ${FRAG()} AS fragile FROM products ORDER BY id`);
+  const p = await pool.query(`SELECT id, drop_id, name, artisan, price_cents, stock, ${FRAG()} AS fragile FROM products WHERE NOT EXISTS (SELECT 1 FROM categories c WHERE c.name = products.artisan AND c.hidden) ORDER BY id`);
   r.json(d.rows.map(x => ({ ...x, products: p.rows.filter(y => y.drop_id === x.id) })));
 }));
+
+// Reserve one unit for a cart. This single UPDATE is what makes overselling impossible: it only succeeds while stock is above 0.
+async function addHold(c, cart, productId, allowHidden = false) {
+  const u = await c.query(`UPDATE products SET stock = stock - 1
+    WHERE id = $1 AND stock > 0 AND drop_id IN (SELECT id FROM drops WHERE starts_at <= now())
+      AND ($2 OR NOT EXISTS (SELECT 1 FROM categories c WHERE c.name = products.artisan AND c.hidden))`, [productId, allowHidden]);
+  if (!u.rowCount) throw httpErr(409, 'Sold out, or this drop has not opened yet');
+  await c.query(`INSERT INTO holds(cart_id, product_id, expires_at) VALUES ($1, $2, now() + interval '10 minutes')`, [cart, productId]);
+}
 
 // Add one unit to a cart. Stock drops atomically, so two buyers can never get the last item.
 app.post('/api/cart/:cart/add', wrap(async (q, r) => {
   const productId = q.body.productId;
   if (!Number.isInteger(productId)) throw httpErr(400, 'Invalid product');
-  await tx(async c => {
-    await releaseExpired(c);
-    const u = await c.query(`UPDATE products SET stock = stock - 1
-      WHERE id = $1 AND stock > 0 AND drop_id IN (SELECT id FROM drops WHERE starts_at <= now())`, [productId]);
-    if (!u.rowCount) throw httpErr(409, 'Sold out, or this drop has not opened yet');
-    await c.query(`INSERT INTO holds(cart_id, product_id, expires_at) VALUES ($1, $2, now() + interval '10 minutes')`, [q.params.cart, productId]);
-  });
+  await tx(async c => { await releaseExpired(c); await addHold(c, q.params.cart, productId); });
   r.json({ ok: true });
 }));
 
@@ -157,9 +160,10 @@ app.post('/api/checkout', wrap(async (q, r) => {
 app.get('/api/orders/:id', wrap(async (q, r) => {
   const id = +q.params.id;
   if (!Number.isInteger(id)) throw httpErr(404, 'Order not found');
-  const o = (await pool.query('SELECT o.id, o.status, o.total_cents, o.user_id, o.payment_method, o.payment_status, o.card_brand, o.card_last4, o.delivery_method, c.name FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1', [id])).rows[0];
+  const o = (await pool.query('SELECT o.id, o.status, o.total_cents, o.user_id, o.payment_method, o.payment_status, o.card_brand, o.card_last4, o.delivery_method, o.created_at, c.name, c.email FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.id = $1', [id])).rows[0];
   if (!o || (o.user_id && (!q.user || q.user.id !== o.user_id))) throw httpErr(404, 'Order not found');
   delete o.user_id;
+  o.email_hint = String(o.email).replace(/^(.).*(@.*)$/, '$1***$2'); delete o.email;
   o.items = (await pool.query('SELECT p.name, oi.qty, oi.price_cents FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = $1', [id])).rows;
   r.json(o);
 }));
@@ -168,11 +172,14 @@ app.get('/api/admin/summary', admin, wrap(async (q, r) => {
   await sweep();
   const drops = await pool.query(`SELECT d.id, d.name, d.starts_at, COALESCE(SUM(oi.qty), 0)::int units, COALESCE(SUM(oi.qty * oi.price_cents), 0)::int revenue_cents
     FROM drops d LEFT JOIN products p ON p.drop_id = d.id LEFT JOIN order_items oi ON oi.product_id = p.id GROUP BY d.id ORDER BY d.starts_at DESC`);
-  const products = await pool.query(`SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, ${FRAG('p.')} AS fragile, d.name AS drop FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id`);
-  const orders = await pool.query('SELECT o.id, o.status, o.total_cents, o.created_at, o.payment_status, o.delivery_method, c.email FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id DESC LIMIT 20');
+  const products = await pool.query(`SELECT p.id, p.name, p.stock, p.price_cents, p.artisan AS category, ${FRAG('p.')} AS fragile, d.name AS drop, p.drop_id, COALESCE((SELECT SUM(qty) FROM order_items WHERE product_id = p.id), 0)::int AS sold, (SELECT count(*) FROM holds WHERE product_id = p.id AND expires_at > now())::int AS held FROM products p JOIN drops d ON d.id = p.drop_id ORDER BY d.starts_at DESC, p.id`);
+  const orders = await pool.query(`SELECT o.id, o.status, o.total_cents, o.created_at, o.payment_status, o.delivery_method, c.email,
+    (SELECT string_agg(DISTINCT d.name, ', ') FROM order_items oi JOIN products p ON p.id = oi.product_id JOIN drops d ON d.id = p.drop_id WHERE oi.order_id = o.id) AS drops,
+    (SELECT string_agg(oi.qty || ' x ' || p.name, ', ') FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = o.id) AS items
+    FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.id DESC LIMIT 30`);
   // Estimate only: monthly bill divided by drops per month. Set both on the server.
   const cost = (+process.env.MONTHLY_COST_USD || 86) / (+process.env.DROPS_PER_MONTH || 4);
-  const categories = (await pool.query('SELECT c.name, count(p.id)::int AS products FROM (SELECT name FROM categories UNION SELECT artisan FROM products) c LEFT JOIN products p ON p.artisan = c.name GROUP BY c.name ORDER BY c.name')).rows;
+  const categories = (await pool.query('SELECT n.name, count(p.id)::int AS products, COALESCE(bool_or(cc.hidden), false) AS hidden FROM (SELECT name FROM categories UNION SELECT artisan FROM products) n LEFT JOIN categories cc ON cc.name = n.name LEFT JOIN products p ON p.artisan = n.name GROUP BY n.name ORDER BY n.name')).rows;
   r.json({ drops: drops.rows, products: products.rows, categories, orders: orders.rows, cost_per_drop_cents: Math.round(cost * 100) });
 }));
 
@@ -232,6 +239,14 @@ app.delete('/api/admin/products/:id', admin, wrap(async (q, r) => {
   r.json({ ok: true });
 }));
 
+// ---- shop assistant (live chat) ----
+const Chat = require('./chat');
+app.post('/api/chat', wrap(async (q, r) => {
+  const text = String(q.body.message || '').trim().slice(0, 400);
+  if (!text) throw httpErr(400, 'Type a message first');
+  r.json(await Chat.respond(pool, text, q.body.history, q.ip));
+}));
+
 // ---- backup and restore (admin) ----
 const { makeBackup, restoreBackup } = require('./backup');
 app.get('/api/admin/backup', admin, wrap(async (q, r) => {
@@ -261,11 +276,76 @@ app.patch('/api/admin/categories', admin, wrap(async (q, r) => {
     const all = await catNames(c);
     if (!all.includes(from)) throw httpErr(404, 'Category not found');
     if (all.some(n => n !== from && n.toLowerCase() === to.toLowerCase())) throw httpErr(409, 'Another category already has this name');
-    await c.query('INSERT INTO categories(name) VALUES ($1) ON CONFLICT DO NOTHING', [to]);
+    await c.query('INSERT INTO categories(name, hidden) VALUES ($1, COALESCE((SELECT hidden FROM categories WHERE name = $2), false)) ON CONFLICT DO NOTHING', [to, from]);
     await c.query('UPDATE products SET artisan = $1 WHERE artisan = $2', [to, from]);
     if (to !== from) await c.query('DELETE FROM categories WHERE name = $1', [from]);
   });
   r.json({ ok: true });
+}));
+
+// Move a launch to another time, to rehearse a drop (for example "opens in 2 minutes")
+app.patch('/api/admin/drops/:id', admin, wrap(async (q, r) => {
+  const id = Number(q.params.id), t = new Date(q.body.starts_at);
+  if (!Number.isInteger(id) || isNaN(t)) throw httpErr(400, 'Choose a valid date and time');
+  if (!(await pool.query('UPDATE drops SET starts_at = $1 WHERE id = $2', [t.toISOString(), id])).rowCount) throw httpErr(404, 'Launch not found');
+  r.json({ ok: true });
+}));
+
+app.patch('/api/admin/products/:id/launch', admin, wrap(async (q, r) => {
+  const id = Number(q.params.id), drop = Number(q.body.drop_id);
+  if (!Number.isInteger(id) || !Number.isInteger(drop)) throw httpErr(400, 'Invalid request');
+  try { if (!(await pool.query('UPDATE products SET drop_id = $1 WHERE id = $2', [drop, id])).rowCount) throw httpErr(404, 'Product not found'); }
+  catch (e) { if (e.code === '23503') throw httpErr(400, 'That launch does not exist'); if (e.code === '23505') throw httpErr(409, 'That launch already has a product with this name'); throw e; }
+  r.json({ ok: true });
+}));
+
+// Oversell test: many shoppers try to take the same few units at once, through the real add-to-cart code
+app.post('/api/admin/selftest', admin, wrap(async (q, r) => {
+  const stock = 5, buyers = 100, tag = 'selftest-' + Date.now() + '-', t0 = Date.now();
+  const { d, p } = await tx(async c => {
+    await c.query(`INSERT INTO categories(name, hidden) VALUES ('zz-selftest', true) ON CONFLICT (name) DO UPDATE SET hidden = true`);
+    const d = (await c.query(`INSERT INTO drops(name, starts_at) VALUES ('Self-test ' || floor(random() * 1e9)::text, now() - interval '1 minute') RETURNING id`)).rows[0].id;
+    const p = (await c.query(`INSERT INTO products(drop_id, name, artisan, price_cents, stock) VALUES ($1, 'Self-test item', 'zz-selftest', 100, $2) RETURNING id`, [d, stock])).rows[0].id;
+    return { d, p };
+  });
+  try {
+    const res = await Promise.all(Array.from({ length: buyers }, (_, i) => tx(c => addHold(c, tag + i, p, true)).then(() => 'bought', e => e.status === 409 ? 'soldOut' : 'error')));
+    const bought = res.filter(x => x === 'bought').length;
+    const after = (await pool.query('SELECT stock FROM products WHERE id = $1', [p])).rows[0].stock;
+    r.json({ stock, buyers, bought, soldOut: res.filter(x => x === 'soldOut').length, errors: res.filter(x => x === 'error').length, stockAfter: after, oversold: Math.max(0, bought - stock), ms: Date.now() - t0 });
+  } finally {
+    await pool.query('DELETE FROM holds WHERE product_id = $1', [p]);
+    await pool.query('DELETE FROM products WHERE id = $1', [p]);
+    await pool.query('DELETE FROM drops WHERE id = $1', [d]);
+    await pool.query(`DELETE FROM categories WHERE name = 'zz-selftest'`);
+  }
+}));
+
+// Show or hide a whole category in the store (hidden products stay in the database with their orders)
+app.patch('/api/admin/categories/visibility', admin, wrap(async (q, r) => {
+  const name = catName(q.body.name);
+  if (!name || typeof q.body.hidden !== 'boolean') throw httpErr(400, 'Invalid request');
+  if (!(await catNames()).includes(name)) throw httpErr(404, 'Category not found');
+  await pool.query('INSERT INTO categories(name, hidden) VALUES ($1, $2) ON CONFLICT (name) DO UPDATE SET hidden = EXCLUDED.hidden', [name, q.body.hidden]);
+  r.json({ ok: true });
+}));
+
+// One click: add the sample ceramics and textiles (pictures ship with the site). Safe to press again.
+app.post('/api/admin/sample-catalog', admin, wrap(async (q, r) => {
+  const cat = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'data', 'sample-catalog.json'), 'utf8'));
+  const added = await tx(async c => {
+    const ids = {};
+    for (const l of cat.launches) ids[l.name] = (await c.query('INSERT INTO drops(name, starts_at) VALUES ($1, $2) ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name RETURNING id', [l.name, l.starts_at])).rows[0].id;
+    let n = 0;
+    for (const p of cat.products) {
+      await c.query('INSERT INTO categories(name) VALUES ($1) ON CONFLICT DO NOTHING', [p.category]);
+      if ((await c.query(`SELECT 1 FROM products WHERE ${SLUG} = $1`, [A.slugOf(p.name)])).rowCount) continue;
+      await c.query('INSERT INTO products(drop_id, name, artisan, price_cents, stock, fragile) VALUES ($1, $2, $3, $4, $5, $6)', [ids[p.launch], p.name, p.category, Math.round(p.price * 100), p.stock, !!p.fragile]);
+      n++;
+    }
+    return n;
+  });
+  r.json({ added });
 }));
 
 app.post('/api/admin/categories/delete', admin, wrap(async (q, r) => {

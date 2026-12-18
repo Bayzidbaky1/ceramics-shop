@@ -255,6 +255,74 @@ body[data-bagging] .pm img,body[data-bagging] .peaky .pl img{opacity:0!important
 @keyframes shim{to{background-position:-200% 0}}
 .bar nav a:not(.btn)::after{background:var(--orange)}
 @media (max-width:900px){.craft-in{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.craft-art{max-width:300px}.hold{font-size:13px;padding:9px 16px}.hold b{font-size:24px}}
+.about{color:#555;font-size:14px;line-height:1.7;max-width:34rem;margin:14px 0 4px}
+.dcal{list-style:none;margin:0 auto;padding:0;max-width:62rem;border-top:2px solid #000}
+.dcal li{display:grid;grid-template-columns:15rem 1fr auto auto auto;gap:1rem;padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.dcal .dn{font:400 20px var(--serif);color:var(--head)}
+.dcal .ds{font-weight:600;color:var(--mut)}
+.dcal li.on .ds{color:var(--navy)}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:8px;animation:livep 1.6s ease-in-out infinite}
+@keyframes livep{50%{opacity:.3}}
+.okbox{display:flex;gap:16px;align-items:flex-start;background:#effaf2;border:1px solid #b8e6c4;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.okbox svg{width:34px;height:34px;flex:none;fill:none;stroke:#15803d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ono{font:500 18px var(--sans);margin:6px 0 0}
+.steps{display:flex;list-style:none;padding:0;margin:20px 0 24px}
+.steps li{flex:1;text-align:center;position:relative;color:#9a9a9a;font-size:13px}
+.steps li span{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e9e9e9;margin:0 auto 6px;font-weight:600}
+.steps li::before{content:'';position:absolute;top:17px;left:-50%;width:100%;height:3px;background:#e9e9e9}
+.steps li:first-child::before{display:none}
+.steps li.on{color:#000}
+.steps li.on span{background:var(--navy);color:#fff}
+.steps li.on::before{background:var(--navy)}
+.steps li.now span{box-shadow:0 0 0 6px rgba(5,38,78,.16)}
+@media (max-width:800px){.dcal li{grid-template-columns:1fr auto}.dcal .dd{grid-column:1/-1}}
+.sf{position:relative;display:flex;align-items:center}
+.sf input{width:170px;padding:8px 34px 8px 14px;border:1px solid #d6d6d6;border-radius:999px;font:inherit;font-size:13px;background:#fff;transition:width .3s,border-color .2s}
+.sf input:focus{width:230px;border-color:#000}
+.sf button{position:absolute;right:6px;background:none;border:0;padding:4px;cursor:pointer;display:grid}
+.sf button svg{width:17px;height:17px;fill:none;stroke:#000;stroke-width:2;stroke-linecap:round}
+.sg{position:absolute;top:calc(100% + 8px);right:0;width:310px;background:#fff;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:6px;z-index:30}
+.sg a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none}
+.sg a:hover{background:#f4f4f4}
+.sg img{width:42px;height:42px;object-fit:cover;border-radius:6px;flex:none}
+.sg small{display:block;color:#7b7b7b;font-size:11px}
+.sg .all{justify-content:center;font-weight:500;color:var(--navy)}
+.sg p{margin:0;padding:10px;color:#7b7b7b;font-size:13px}
+.lk.cancel{color:#b42318;text-decoration:none;font-size:12px;border:1px solid #f0b4ae;border-radius:6px;padding:3px 10px;margin-top:6px;background:#fff}
+.lk.cancel:hover{background:#fff1f1}
+.tundo{background:none;border:0;color:#f4a35e;font:inherit;font-weight:600;text-decoration:underline;margin-left:14px;cursor:pointer}
+.asq{width:100%;max-width:520px;display:block;margin:10px auto 0;padding:11px 18px;border:1px solid #d6d6d6;border-radius:999px;font:inherit}
+.atabs{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0 10px;border-bottom:2px solid #000}
+.atabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px;font:500 14px var(--sans);cursor:pointer;color:#666}
+.atabs button[aria-selected=true]{color:#000;border-bottom-color:var(--orange)}
+.atabs .cnt{color:var(--orange);font-weight:600}
+.adm .ap{display:none}
+.adm[data-t=overview] .ap[data-p=overview],.adm[data-t=orders] .ap[data-p=orders],.adm[data-t=products] .ap[data-p=products],.adm[data-t=categories] .ap[data-p=categories],.adm[data-t=launches] .ap[data-p=launches],.adm[data-t=tools] .ap[data-p=tools]{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stats div{background:#f6f6f6;border-radius:12px;padding:16px}
+.stats b{display:block;font:600 26px var(--sans)}
+.stats span{color:#6b6b6b;font-size:12px}
+#chat-b{position:fixed;right:22px;bottom:22px;z-index:56;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:500 14px var(--sans);cursor:pointer;box-shadow:0 12px 30px rgba(5,38,78,.4);transition:transform .2s}
+#chat-b:hover{transform:translateY(-2px)}
+#chat-b[hidden],#chat[hidden]{display:none}
+#chat-b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#chat{position:fixed;right:22px;bottom:22px;z-index:57;width:360px;max-width:calc(100vw - 24px);height:480px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}
+.ch-h{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:14px 16px}
+.ch-h small{display:block;color:#c3d1ea;font-size:11px}
+.ch-h button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+#ch-m{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f6f7f9}
+.msg{max-width:84%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:#fff;border:1px solid #e6e8ec;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#000;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{color:#888}
+#ch-c{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:#f6f7f9}
+#ch-c:empty{padding:0}
+#ch-c button{border:1px solid #cdd5e2;background:#fff;border-radius:999px;padding:6px 12px;font:13px var(--sans);cursor:pointer}
+#ch-c button:hover{border-color:var(--navy);color:var(--navy)}
+#ch-f{display:flex;gap:8px;padding:10px 12px;background:#f6f7f9;border-top:1px solid #e6e8ec}
+#ch-f input{flex:1;min-width:0;padding:10px 14px;border:1px solid #d6d6d6;border-radius:999px;font:inherit;font-size:14px}
+#ch-f .btn{padding:9px 18px;box-shadow:none}
+.bar nav{gap:20px}
 /* ---------- motion ---------- */
 html{scroll-behavior:smooth}
 #pbar{position:fixed;top:0;left:0;height:3px;width:0;background:#000;z-index:100;opacity:0;pointer-events:none}
@@ -334,13 +402,15 @@ input,select{transition:box-shadow .2s,border-color .2s}
 .peaky .pr2{clip-path:none;padding:30px 20px}.news{grid-template-columns:1fr}.news img{display:none}
 .coL{padding-right:0}.float{display:none}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.hx .sale{font-size:78px}.hx h1{font-size:40px}}
+@media (max-width:900px){.bar{height:auto;min-height:70px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.sf{order:9;flex:1 0 100%}.sf input,.sf input:focus{width:100%}.sg{width:100%}.stats{grid-template-columns:1fr 1fr}.atabs button{padding:9px 11px}}
+@media (max-width:560px){#chat{right:8px;bottom:8px;height:calc(100vh - 16px)}}
 </style>
 </head>
 <body>
 <div class="ann" role="region" aria-label="Announcements"><div class="ann-in"><span>New drops every Saturday at 7 pm</span><span>Items are held in your cart for 10 minutes</span><span>Fragile ceramics can be packed with Extra care</span><span>Handmade ceramics and textiles from independent artisans</span><span>New drops every Saturday at 7 pm</span><span>Items are held in your cart for 10 minutes</span><span>Fragile ceramics can be packed with Extra care</span><span>Handmade ceramics and textiles from independent artisans</span></div></div>
-<header><div class="wrap bar"><a class="logo" href="#/" aria-label="FASCO home"><img src="img/logo-word.png" alt="FASCO"></a><nav><a class="hide" href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/Ceramics">Ceramics</a><a href="#/shop/Textiles">Textiles</a><a href="#/help">Support</a><span id="auth"></span><a class="hide" href="#/admin">Admin</a><a class="btn" href="#/cart" style="padding:10px 22px">Cart (<span id="n">0</span>)</a></nav></div></header>
+<header><div class="wrap bar"><a class="logo" href="#/" aria-label="FASCO home"><img src="img/logo-word.png" alt="FASCO"></a><nav><a class="hide" href="#/">Home</a><a href="#/shop">Shop</a><a href="#/drops">Drops</a><a href="#/shop/Ceramics">Ceramics</a><a href="#/shop/Textiles">Textiles</a><a href="#/help">Support</a><form class="sf" id="sf" role="search" autocomplete="off"><input id="sq" type="search" placeholder="Search products" aria-label="Search products"><button aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><div id="sg" class="sg" hidden></div></form><span id="auth"></span><a class="btn" href="#/cart" style="padding:10px 22px">Cart (<span id="n">0</span>)</a></nav></div></header>
 <main id="app"></main>
-<section class="news"><img src="img/news-left.jpg" alt="Model in a mustard coat"><div class="ncard"><h2>Subscribe To Our Newsletter</h2><p>Hear about new drops, sales and restocks before everyone else.</p><input id="nm" type="email" placeholder="michael@ymail.com" aria-label="Email address"><button class="btn" id="nb">Subscribe Now</button></div><img src="img/news-right.jpg" alt="Model in a grey oversized blazer"></section>
+<section class="news"><img src="img/news-left.jpg" alt="A planter with a green plant, a celadon bowl and a mug"><div class="ncard"><h2>Subscribe To Our Newsletter</h2><p>Hear about new drops, sales and restocks before everyone else.</p><input id="nm" type="email" placeholder="michael@ymail.com" aria-label="Email address"><button class="btn" id="nb">Subscribe Now</button></div><img src="img/news-right.jpg" alt="A blue and white vase on a stack of folded woven throws"></section>
 <section class="getapp" id="getapp"><div class="ga-in"><div>
 <h2>Take the store with you</h2>
 <p>Install FASCO on your phone. It opens full screen like an app, has its own icon, and your cart is always one tap away.</p>
@@ -450,7 +520,7 @@ const dshort = d => new Date(d.starts_at).toLocaleDateString('en-US', { month: '
 const dlong = d => new Date(d.starts_at).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const img = (n, c = '') => `<img class="fx ${c}" src="img/${slug(n)}.jpg" alt="${esc(n)}" loading="lazy">`;
-let timer, CUR = { P: [], next: null }, ARR = '', F = { cat: '', price: -1, sort: '' };
+let timer, pollTimer, CUR = { P: [], next: null }, ARR = '', F = { cat: '', price: -1, sort: '', drop: 0 };
 
 async function api(path, o = {}) {
   const r = await fetch('/api' + path, { ...o, headers: { 'Content-Type': 'application/json', 'x-admin-key': sessionStorage.k || '' }, body: o.body && JSON.stringify(o.body) });
@@ -464,7 +534,9 @@ async function load() {
   const next = drops.filter(d => !live(d)).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))[0];
   return (CUR = { drops, P, next });
 }
-const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); };
+const toast = (m, undo) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block';
+  if (undo) { const b = document.createElement('button'); b.className = 'tundo'; b.textContent = 'Undo'; b.onclick = () => { t.style.display = 'none'; undo(); }; t.append(b); }
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', undo ? 7000 : 2800); };
 const stateOf = p => p.stock === 0 ? 'Sold Out' : !live(p.d) ? 'Opens ' + dshort(p.d) : p.stock <= 3 ? 'Almost Sold Out' : '';
 const STARS = '<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
 const card = (p, tall) => `<a class="pc" href="#/product/${p.id}"><div class="pimg${tall ? ' tall' : ''}">${img(p.name)}${p.fragile ? '<span class="frag">Fragile</span>' : ''}</div>
@@ -482,11 +554,13 @@ function tick() {
   });
   go(); primed = true; timer = setInterval(go, 1000);
 }
-const ICONS = [['High Quality', 'crafted from top materials', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3l-5.2 2.8 1-5.8L3.5 9.2l5.9-.9z'], ['Warranty Protection', 'Over 2 years', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4'], ['Free Shipping', 'Order over 150 $', 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'], ['24 / 7 Support', 'Dedicated support', 'M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3']];
+const ICONS = [['Handmade Quality', 'made by independent artisans', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3l-5.2 2.8 1-5.8L3.5 9.2l5.9-.9z'], ['Careful Packing', 'extra care for ceramics', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4'], ['Limited Drops', 'every Saturday at 7 pm', 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'], ['Easy Support', 'track orders, get answers', 'M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3']];
 const features = () => `<section class="wrap feat">${ICONS.map(([t, s, d]) => `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${d}"/></svg><div><b>${t}</b><small>${s}</small></div></div>`).join('')}</section>`;
-const peaky = P => { const p = P.find(x => x.name === 'Peaky Blinders'); if (!p) return '';
-  return `<section class="peaky"><div class="pl">${img(p.name)}</div><div class="pr2"><small>Women Collection</small><h2>${esc(p.name)}</h2><u>DESCRIPTION</u>
-  <p>A tailored look built around a flat cap, braces and wide-leg trousers. Easy to dress up and easy to wear all day.</p><p class="big">${money(p.price_cents)}</p>
+const stockLine = p => p.stock === 0 ? 'Sold out' : p.stock <= 9 ? `Only ${p.stock} item(s) left in stock!` : `${p.stock} in stock`;
+const aboutText = p => p.fragile ? 'Hand-thrown and glazed in a small batch, so every piece is slightly different. It is fragile, so we pack it with care, and you can choose Extra care delivery.' : /textile|throw|napkin|runner|cushion|blanket|towel/i.test(p.artisan + ' ' + p.name) ? 'Woven by hand from natural fibres. Soft, sturdy and made to last.' : 'Made in a small batch by an independent maker.';
+const peaky = P => { const p = P.find(x => x.name === 'Blue Floral Vase') || P.find(x => x.fragile) || P[0]; if (!p) return '';
+  return `<section class="peaky"><div class="pl">${img(p.name)}</div><div class="pr2"><small>Artisan pick: ${esc(p.artisan)}</small><h2>${esc(p.name)}</h2><u>DESCRIPTION</u>
+  <p>${aboutText(p)}</p><p class="big">${money(p.price_cents)}</p>
   ${p.stock > 0 && live(p.d) ? `<button class="btn" data-add="${p.id}">Buy Now</button>` : `<span class="btn off">${esc(stateOf(p) || 'Sold Out')}</span>`}</div></section>`; };
 const deals = (title, text, items, next) => `<section class="deals"><div class="wrap dgrid"><div class="dtxt"><h2>${title}</h2><p>${text}</p><a class="btn" href="#/shop">Buy Now</a>
   ${next ? `<h4>Hurry, Before It’s Too Late!</h4>${cdHtml(next)}` : ''}<div class="arrows"><button data-rail="-1" aria-label="Previous">&#8249;</button><button data-rail="1" aria-label="Next">&#8250;</button></div></div>
@@ -499,34 +573,43 @@ function renderArr() {
     <div class="cards">${CUR.P.filter(p => p.artisan === ARR).slice(0, 6).map(p => card(p)).join('')}</div>
     <div class="more"><a class="btn" href="#/shop/${encodeURIComponent(ARR)}">View More</a></div>`;
 }
+const relOpen = d => { const t = (new Date(d.starts_at) - Date.now()) / 1000; if (t <= 0) return 'Open now'; const n = Math.floor(t / 86400); return n > 0 ? `Opens in ${n} day${n > 1 ? 's' : ''}` : t > 3600 ? `Opens in ${Math.floor(t / 3600)} h` : `Opens in ${Math.max(1, Math.floor(t / 60))} min`; };
+const calendar = ds => `<ol class="dcal">${[...ds].sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at)).map(d => `<li class="${live(d) ? 'on' : ''}"><span class="dd">${esc(dlong(d))}</span><span class="dn">${esc(d.name)}</span><span class="ds">${relOpen(d)}</span><span class="mut">${d.products.length} piece${d.products.length === 1 ? '' : 's'}</span><a class="lnk" href="#/shop/drop-${d.id}">View pieces &rsaquo;</a></li>`).join('')}</ol>`;
+async function dropsPage() {
+  app.innerHTML = skel(3); await load();
+  app.innerHTML = `<div class="wrap"><h1 class="ttl">Drop Calendar</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; Drops</p>${CUR.next ? `<p class="mut" style="text-align:center;margin:0 0 10px">Next drop: ${esc(CUR.next.name)} opens in</p><div style="display:flex;justify-content:center">${cdHtml(CUR.next)}</div>` : ''}<div style="margin-top:30px">${calendar(CUR.drops)}</div></div>`;
+  tick();
+}
 const skel = (n, tall) => `<div class="wrap"><div class="sk-title"></div><div class="cards">${Array.from({ length: n }, () => `<div class="pc sk"><div class="pimg${tall ? ' tall' : ''}"></div><div class="sk-line"></div><div class="sk-line s"></div></div>`).join('')}</div></div>`;
 async function home() {
   app.innerHTML = skel(6);
   const { P, next } = await load();
-  const dl = P.filter(p => p.artisan === 'Discount Deals');
-  app.innerHTML = `<section class="wrap hero"><div class="ht"><img src="img/hero-left.jpg" alt="Model sitting on a wooden box"></div>
-    <div class="hc"><img src="img/hero-group.jpg" alt="Four models in black and white outfits"><div class="hx"><h1>ULTIMATE</h1><span class="sale">SALE</span><small>NEW COLLECTION</small><a class="btn" href="#/shop">SHOP NOW</a></div><img src="img/hero-pink.jpg" alt="Two smiling models on a pink backdrop"></div>
-    <div class="ht"><img src="img/hero-right.jpg" alt="Model on a stool in a rust sweater"></div></section>
+  const dl = P.filter(p => live(p.d) && p.stock > 0).slice(0, 6);
+  app.innerHTML = `<section class="wrap hero"><div class="ht"><img src="img/hero-left.jpg" alt="A blue and white vase on a stone plinth, with a celadon bowl and a speckled mug"></div>
+    <div class="hc"><img src="img/hero-group.jpg" alt="A shelf with a vase, a mug, a blue bowl, a jug and a planter"><div class="hx"><h1>HANDMADE</h1><span class="sale">DROP</span><small>EVERY SATURDAY AT 7 PM</small><a class="btn" href="#/shop">SHOP NOW</a></div><img src="img/hero-pink.jpg" alt="A fan of woven fabric swatches in blue, orange and cream"></div>
+    <div class="ht"><img src="img/hero-right.jpg" alt="A planter, a stack of folded woven throws and a blue jug"></div></section>
     <section class="craft"><div class="wrap craft-in"><div class="craft-txt"><p class="kick">Ceramics &amp; Textiles</p><h2>Handmade by independent artisans, delivered with care</h2>
       <p>Every piece is made in small batches and released in limited Saturday drops. Fragile ceramics can be packed with Extra care.</p>
       <div class="craft-cta"><a class="btn btn-o" href="#/shop/Ceramics">Shop ceramics</a><a class="btn btn-w" href="#/shop/Textiles">Shop textiles</a></div></div>
       <img class="craft-art" src="img/logo-mark.png" alt="FASCO emblem: a shopping bag with a blue and white vase and folded textiles"></div></section>
-    ${dl.length ? deals('Deals Of The Month', 'Hand-picked pieces at launch prices. Add them to your cart and we will hold them for 10 minutes while you check out.', dl, next) : ''}
+    ${dl.length ? deals('Featured Pieces', 'Hand-picked ceramics and textiles from our latest drop. Add them to your cart and we will hold them for 10 minutes while you check out.', dl, next) : ''}
+    <section class="wrap sec"><div class="sech"><h2>Drop Calendar</h2><p>Limited releases, every Saturday at 7 pm. Come back at the start time, because pieces sell out.</p></div>${calendar(CUR.drops)}</section>
     <section class="wrap sec"><div class="sech"><h2>New Arrivals</h2><p>Fresh pieces from every launch. Stock is limited, so when a piece is gone, it is gone.</p></div><div id="arr"></div></section>
     ${peaky(P)}${features()}
-    <section class="sec insta"><div class="sech"><h2>Follow Us On Instagram</h2><p>See how our customers style their favourite pieces.</p></div><img src="img/instagram.jpg" alt="Seven photos of models in our latest looks"></section>`;
+    <section class="sec insta"><div class="sech"><h2>Follow Us On Instagram</h2><p>A closer look at the pieces from our latest drops.</p></div><img src="img/instagram.jpg" alt="Seven pictures of our ceramics and textiles"></section>`;
   renderArr(); tick();
 }
 
 function renderShop() {
   const R = [[0, 5000], [5000, 10000], [10000, 1e9]], L = ['$0-$50', '$50-$100', '$100-$150'];
   const cats = [...new Set(CUR.P.map(p => p.artisan))];
-  let list = CUR.P.filter(p => (!F.cat || p.artisan === F.cat) && (F.price < 0 || (p.price_cents >= R[F.price][0] && p.price_cents < R[F.price][1])));
+  let list = CUR.P.filter(p => (!F.cat || p.artisan === F.cat) && (!F.drop || p.drop_id === F.drop) && (F.price < 0 || (p.price_cents >= R[F.price][0] && p.price_cents < R[F.price][1])));
   if (F.sort === 'lo') list = [...list].sort((a, b) => a.price_cents - b.price_cents);
   if (F.sort === 'hi') list = [...list].sort((a, b) => b.price_cents - a.price_cents);
-  $('#shophead').innerHTML = `<h1 class="ttl">${esc(F.cat || 'Fashion')}</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; ${F.cat ? '<a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ' + esc(F.cat) : 'Shop'}</p>${/ceramic/i.test(F.cat) || list.some(p => p.fragile) ? fragileNote(true) + xcBox() : ''}`;
+  $('#shophead').innerHTML = `<h1 class="ttl">${esc(F.cat || (F.drop && (CUR.drops.find(d => d.id === F.drop) || {}).name) || 'Shop')}</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; ${F.cat || F.drop ? '<a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ' + esc(F.cat || (CUR.drops.find(d => d.id === F.drop) || {}).name) : 'Shop'}</p>${/ceramic/i.test(F.cat) || list.some(p => p.fragile) ? fragileNote(true) + xcBox() : ''}`;
   $('#shopbody').innerHTML = `<aside class="side"><h3>Filters</h3><h4>Collections</h4>
     <button class="${F.cat ? '' : 'on'}" data-fcat="">All products</button>${cats.map(c => `<button class="${F.cat === c ? 'on' : ''}" data-fcat="${esc(c)}">${esc(c)}</button>`).join('')}
+    <h4>Drops</h4><button class="${F.drop ? '' : 'on'}" data-fdrop="0">All drops</button>${CUR.drops.map(d => `<button class="${F.drop === d.id ? 'on' : ''}" data-fdrop="${d.id}">${esc(d.name)}</button>`).join('')}
     <h4>Prices</h4><button class="${F.price < 0 ? 'on' : ''}" data-fprice="-1">Any price</button>${L.map((l, i) => `<button class="${F.price === i ? 'on' : ''}" data-fprice="${i}">${l}</button>`).join('')}</aside>
     <div><div class="top"><span>${list.length} product${list.length === 1 ? '' : 's'}</span><select id="sort" aria-label="Sort products"><option value="">Best selling</option><option value="lo" ${F.sort === 'lo' ? 'selected' : ''}>Price, low to high</option><option value="hi" ${F.sort === 'hi' ? 'selected' : ''}>Price, high to low</option></select></div>
     <div class="cards">${list.map(p => card(p, true)).join('') || '<p>No products match these filters.</p>'}</div></div>`;
@@ -534,8 +617,8 @@ function renderShop() {
 }
 async function shop(arg) {
   app.innerHTML = skel(6, true);
-  await load(); const want = arg ? decodeURIComponent(arg) : '';
-  F = { cat: [...new Set(CUR.P.map(p => p.artisan))].find(c => c.toLowerCase() === want.toLowerCase()) || want, price: -1, sort: '' };
+  await load(); const want = arg ? decodeURIComponent(arg) : '', dm = /^drop-(\d+)$/.exec(want);
+  F = { cat: dm ? '' : ([...new Set(CUR.P.map(p => p.artisan))].find(c => c.toLowerCase() === want.toLowerCase()) || want), price: -1, sort: '', drop: dm ? +dm[1] : 0 };
   app.innerHTML = `<div class="wrap"><div id="shophead"></div><div class="shopg" id="shopbody"></div></div>`;
   renderShop();
 }
@@ -548,12 +631,22 @@ async function product(id) {
   const more = [...P.filter(x => x.id !== p.id)].sort((a, b) => (b.artisan === p.artisan) - (a.artisan === p.artisan)).slice(0, 6);
   app.innerHTML = `<div class="wrap"><p class="crumb" style="margin-top:20px"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; <a href="#/shop">Shop</a> &nbsp;&rsaquo;&nbsp; ${esc(p.name)}</p>
     ${p.fragile ? fragileNote() : ''}<div class="pdp"><div class="pm">${img(p.name)}</div><div class="pi"><small>Fasco &middot; ${esc(p.artisan)}</small><h1>${esc(p.name)}</h1><p class="price">${money(p.price_cents)}</p>
-    <p class="mut" style="margin:0">${p.stock === 0 ? 'Sold out' : p.stock <= 9 ? `Only ${p.stock} item(s) left in stock!` : `${p.stock} in stock`}</p>
+    <p class="mut" style="margin:0"><span class="livedot" title="Updates by itself"></span><span id="stk">${stockLine(p)}</span></p>
+    <p class="about">${aboutText(p)}</p>
     ${live(p.d) ? '' : `<div class="hurry">This piece is part of the ${esc(p.d.name)} and opens ${esc(dlong(p.d))}.${cdHtml(p.d)}</div>`}
     <div class="row">${ok ? `<div class="qty"><button data-q="-1" aria-label="Fewer">&minus;</button><span id="q">1</span><button data-q="1" aria-label="More">+</button></div><button class="btn" data-addn="${p.id}" data-max="${max}">Add to cart</button>` : `<span class="btn off">${esc(stateOf(p))}</span>`}</div>
     ${p.fragile ? xcBox() : ''}<ul><li>Items stay in your cart for 10 minutes.</li><li>Launch: ${esc(p.d.name)}, ${esc(dlong(p.d))}</li><li>No payment is taken in this demo.</li></ul></div></div></div>
     ${peaky(P)}${features()}${deals('People Also Loved', 'More pieces our customers keep coming back to. Take a look before they are gone.', more, next)}`;
   tick();
+  // availability refreshes by itself, so a shopper sees a stock change made in the admin without reloading
+  pollTimer = setInterval(async () => {
+    try {
+      const q = (await api('/drops')).flatMap(x => x.products).find(x => x.id == id), stk = $('#stk'); if (!stk || !q) return;
+      if ((q.stock > 0) !== (p.stock > 0)) return route();
+      p.stock = q.stock; stk.textContent = stockLine(q);
+      const b = $('[data-addn]'); if (b) { b.dataset.max = Math.min(5, q.stock); const n = $('#q'); if (n && +n.textContent > q.stock) n.textContent = q.stock; }
+    } catch { }
+  }, 5000);
 }
 
 async function cart() {
@@ -562,7 +655,7 @@ async function cart() {
   const title = '<h1 class="ttl">Shopping Cart</h1><p class="crumb"><a href="#/">Home</a> &nbsp;&rsaquo;&nbsp; Your Shopping Cart</p>';
   if (!c.items.length) { app.innerHTML = `<div class="wrap">${title}<p style="text-align:center">Your cart is empty. Items you add are held for 10 minutes.</p><p style="text-align:center"><a class="btn" href="#/shop">Continue shopping</a></p></div>`; return; }
   app.innerHTML = `<div class="wrap">${title}<div class="hold" role="timer" style="margin-top:-18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Your items are held for</span><b id="t">10:00</b><span>min</span></div>
-    ${c.items.some(i => i.fragile) ? fragileNote(true) + xcBox() : ''}<table><tr><th>Product<th>Price<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<div><b>${esc(i.name)}</b><br><button class="lk" data-crm="${i.product_id}">Remove</button></div></div><td>${money(i.price_cents)}<td><div class="qty"><button data-cq="-1" data-pid="${i.product_id}" aria-label="Remove one ${esc(i.name)}">&minus;</button><span aria-live="polite">${i.qty}</span><button data-cq="1" data-pid="${i.product_id}" ${i.stock < 1 ? 'disabled title="No more in stock"' : ''} aria-label="Add one ${esc(i.name)}">+</button></div><td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table>
+    ${c.items.some(i => i.fragile) ? fragileNote(true) + xcBox() : ''}<table><tr><th>Product<th>Price<th>Quantity<th style="text-align:right">Total</tr>${c.items.map(i => `<tr><td><div class="item">${img(i.name)}<div><b>${esc(i.name)}</b><br><button class="lk cancel" data-crm="${i.product_id}" aria-label="Cancel ${esc(i.name)}">&times; Cancel item</button></div></div><td>${money(i.price_cents)}<td><div class="qty"><button data-cq="-1" data-pid="${i.product_id}" aria-label="Remove one ${esc(i.name)}">&minus;</button><span aria-live="polite">${i.qty}</span><button data-cq="1" data-pid="${i.product_id}" ${i.stock < 1 ? 'disabled title="No more in stock"' : ''} aria-label="Add one ${esc(i.name)}">+</button></div><td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table>
     ${ME ? '' : '<p class="mut" style="text-align:center;font-size:12px">Have an account? <a href="#/login" data-after="#/cart">Sign in</a> to keep your cart and see your orders.</p>'}<div class="tot"><p><b>Subtotal</b><b>${money(c.total_cents)}</b></p><p class="mut" style="font-size:12px;justify-content:flex-end">Taxes and shipping are not charged in this demo.</p><a class="btn wide" href="#/checkout">Checkout</a></div></div>`;
   holdTimer(c);
 }
@@ -676,16 +769,22 @@ async function account() {
 
 const FAQ = [['What is a launch?', 'A launch is a limited release. Its products go on sale at the start time in the launch calendar, in limited numbers.'], ['How long is my Bag held?', 'Every item you add is reserved for 10 minutes. If you do not check out in time, it goes back on sale.'], ['Can an item be oversold?', 'No. Stock is reduced the moment you add an item to your Bag, so two people can never get the last one.'], ['How do I track my order?', 'Enter your order number above. The status moves from confirmed to packed to shipped.'], ['Are these real products and prices?', 'No. This is a student demo. Prices and descriptions are placeholders and no payment is taken.']];
 async function help() {
-  app.innerHTML = `<div class="page"><h2 class="sec2">Support</h2><h3>Check your order</h3>
+  app.innerHTML = `<div class="page"><h2 class="sec2">Support</h2><div class="okbox" style="background:#eef4ff;border-color:#c7d8f5"><div><b>Live chat</b><p style="margin:4px 0 10px">Ask our assistant about the next drop, stock, delivery or your order.</p><button class="btn" data-chat="1">Start live chat</button></div></div><h3>Check your order</h3>
     <form id="ol"><input name="id" type="number" min="1" placeholder="Order number" aria-label="Order number" required><button class="btn">Check status</button></form>
     <h3 style="margin-top:2rem">Questions and answers</h3>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
   $('#ol').onsubmit = e => { e.preventDefault(); location.hash = '#/order/' + new FormData(e.target).get('id'); };
 }
 
+const STEPS = ['confirmed', 'packed', 'shipped'];
+const stepper = st => `<ol class="steps">${STEPS.map((x, i) => `<li class="${i <= STEPS.indexOf(st) ? 'on' : ''}${x === st ? ' now' : ''}"><span>${i + 1}</span>${x[0].toUpperCase() + x.slice(1)}</li>`).join('')}</ol>`;
 async function order(id) {
   const o = await api('/orders/' + id);
-  app.innerHTML = `<div class="page"><h2 class="sec2">Thank you, ${esc(o.name)}.</h2><p>Order #${o.id}. Status: <b>${esc(o.status)}</b></p><p>${payTxt(o)}</p><p>${delivTxt(o)}</p>
-    <table>${o.items.map(i => `<tr><td>${i.qty} x ${esc(i.name)}<td>${money(i.price_cents * i.qty)}</tr>`).join('')}</table><p><b>Total ${money(o.total_cents)}</b></p></div>`;
+  app.innerHTML = `<div class="page"><div class="okbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><div><h2 class="sec2" style="margin:0">Order confirmed</h2><p style="margin:4px 0 0">Thank you, ${esc(o.name)}. A confirmation was sent to <b>${esc(o.email_hint || 'your email')}</b> (demo: no real email is sent).</p></div></div>
+    <p class="ono">Order #${o.id}</p><div id="stp">${stepper(o.status)}</div>
+    <p>${payTxt(o)}</p><p>${delivTxt(o)}</p>
+    <table>${o.items.map(i => `<tr><td>${i.qty} x ${esc(i.name)}<td style="text-align:right">${money(i.price_cents * i.qty)}</tr>`).join('')}</table><p><b>Total ${money(o.total_cents)}</b></p>
+    <p class="mut" style="font-size:12px"><span class="livedot"></span>This page updates by itself when the shop changes the status of your order.</p></div>`;
+  pollTimer = setInterval(async () => { try { const n = await api('/orders/' + id), el = $('#stp'); if (!el) return clearInterval(pollTimer); el.innerHTML = stepper(n.status); } catch { } }, 6000);
 }
 
 /* Photos are shrunk in the browser before upload (max 900 px, JPEG). */
@@ -696,18 +795,21 @@ async function prepImage(file) {
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.85);
 }
+const ATABS = [['overview', 'Overview'], ['orders', 'Orders'], ['products', 'Products'], ['categories', 'Categories'], ['launches', 'Launches'], ['tools', 'Tools']];
 async function admin() {
   if (!sessionStorage.k) sessionStorage.k = prompt('Admin key') || '';
   const s = await api('/admin/summary');
   const cats = s.categories.map(c => c.name), dropOpts = [...s.drops].sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at)).map(d => `<option value="${d.id}">${esc(d.name)} (${esc(dshort(d))})</option>`).join('');
-  app.innerHTML = `<div class="page"><h1 class="ttl" style="padding-top:0">Admin</h1>
-    <h2 class="sec2">Backup and restore</h2>
+  app.innerHTML = `<div class="page adm" data-t="${sessionStorage.atab || 'overview'}"><h1 class="ttl" style="padding-top:0">Admin</h1>
+    <input type="search" id="asq" class="asq" placeholder="Search products, orders, categories or launches" aria-label="Search the admin">
+    <div class="atabs" role="tablist">${ATABS.map(([k, n]) => `<button role="tab" data-atab="${k}">${n}<span class="cnt" data-c="${k}"></span></button>`).join('')}</div>
+    <div class="ap" data-p="tools"><h2 class="sec2">Backup and restore</h2>
     <p class="mut" style="max-width:640px">Download everything in the store (products with photos, categories, launches, accounts, orders and payments) as one file. Keep the file private: it contains customer emails and password hashes. Never upload it to GitHub.</p>
     <p><button class="btn" id="bk">Download backup</button></p>
     <p class="mut" style="max-width:640px">Restore replaces everything in the store with the contents of a backup file.</p>
     <p><input type="file" id="rsf" accept="application/json,.json" aria-label="Backup file"> <button class="btn alt" id="rs" style="box-shadow:none">Restore backup</button></p>
     <p id="bkmsg" class="mut" role="status"></p>
-    <h2 class="sec2">Add a product</h2>
+    </div><div class="ap" data-p="products"><h2 class="sec2">Add a product</h2>
     <form id="np" class="authf" style="max-width:640px;margin:0 0 20px">
       <label>Product title<input name="name" required maxlength="100" placeholder="e.g. Linen Summer Dress"></label>
       <label>Category<input name="category" list="cats" required maxlength="60" placeholder="Pick one or type a new category"></label><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
@@ -716,17 +818,32 @@ async function admin() {
       <label>Product image<input id="npimg" type="file" accept="image/*" required></label><img id="pv" alt="Preview of the new product" style="display:none;max-width:160px;border-radius:8px;margin:0 0 12px">
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="fragile" id="npfrag"> Fragile ceramic item (shows a warning and offers Extra care delivery)</label>
       <p class="err" id="nperr" role="alert"></p><button class="btn">Add product</button></form>
-    <details style="max-width:640px;margin-bottom:10px"><summary>Add a launch (drop)</summary>
+    </div><div class="ap" data-p="launches"><details open style="max-width:640px;margin-bottom:10px"><summary>Add a launch (drop)</summary>
       <form id="nd" class="authf" style="margin:12px 0 0;max-width:640px"><label>Launch name<input name="name" required maxlength="80" placeholder="e.g. Winter Collection"></label>
       <label>Opens at<input name="starts" type="datetime-local" required></label><p class="err" id="nderr" role="alert"></p><button class="btn alt">Add launch</button></form></details>
-    <h2 class="sec2">Categories</h2>
+    </div><div class="ap" data-p="categories"><h2 class="sec2">Categories</h2>
+    <p style="max-width:640px;margin:0 0 12px"><button class="btn alt" id="samp" style="box-shadow:none">Add sample ceramics and textiles</button> <span class="mut" id="sampmsg" role="status" style="font-size:13px"></span></p>
+    <p class="mut" style="max-width:640px;font-size:12px;margin-top:-4px">Adds 12 products with pictures and 2 launches. Pressing it again does not make duplicates. Untick <b>Shown in store</b> to hide a category (for example the old fashion ones) without deleting its orders.</p>
     <form id="nc" class="authf" style="max-width:640px;margin:0 0 14px;display:flex;gap:10px"><input name="name" required maxlength="60" placeholder="New category name" aria-label="New category name" style="margin:0"><button class="btn" style="white-space:nowrap">Add category</button></form>
-    <table><tr><th>Category<th>Products<th></tr>${s.categories.map(c => `<tr><td><input value="${esc(c.name)}" data-catold="${esc(c.name)}" maxlength="60" aria-label="Rename category ${esc(c.name)}" style="min-width:230px"><td>${c.products}<td><button class="btn alt" data-delcat="${esc(c.name)}" style="padding:6px 12px;font-size:11px;box-shadow:none">Delete</button></tr>`).join('')}</table>
+    <table><tr><th>Category<th>Products<th>Shown in store<th></tr>${s.categories.map(c => `<tr data-s="${esc(c.name.toLowerCase())}"><td><input value="${esc(c.name)}" data-catold="${esc(c.name)}" maxlength="60" aria-label="Rename category ${esc(c.name)}" style="min-width:230px"><td>${c.products}<td><input type="checkbox" data-vis="${esc(c.name)}" ${c.hidden ? '' : 'checked'} aria-label="Show ${esc(c.name)} in the store"><td><button class="btn alt" data-delcat="${esc(c.name)}" style="padding:6px 12px;font-size:11px;box-shadow:none">Delete</button></tr>`).join('')}</table>
     <p class="mut" style="font-size:12px;margin-top:-6px">To rename, change the name and press Enter or click away. Its products move to the new name. A category can only be deleted when it has no products.</p>
-    <h2 class="sec2">Revenue per launch</h2>
-    <table><tr><th>Launch<th>Units<th>Revenue<th>Est. running cost<th>Est. profit</tr>${s.drops.map(d => `<tr><td>${esc(d.name)}<td>${d.units}<td>${money(d.revenue_cents)}<td>${money(s.cost_per_drop_cents)}<td>${money(d.revenue_cents - s.cost_per_drop_cents)}</tr>`).join('')}</table>
-    <h2 class="sec2">Products and stock</h2><table><tr><th>Item<th>Category<th>Launch<th>Price<th>In stock<th>Fragile<th></tr>${s.products.map(p => `<tr><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td>${esc(p.drop)}<td>${money(p.price_cents)}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><input type="checkbox" data-frag="${p.id}" ${p.fragile ? 'checked' : ''} ${/ceramic/i.test(p.category) ? 'disabled title="Items in a Ceramics category are always fragile"' : ''} aria-label="Fragile: ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
-    <h2 class="sec2">Recent orders</h2><table><tr><th>Order<th>Customer<th>Total<th>Payment<th>Delivery<th>Status</tr>${s.orders.map(o => `<tr><td>#${o.id}<td>${esc(o.email)}<td>${money(o.total_cents)}<td>${esc(o.payment_status || 'not recorded')}<td>${o.delivery_method === 'extra_care' ? '<b style="color:#b45309">Extra care</b>' : 'Normal'}<td><select data-status="${o.id}" aria-label="Status for order ${o.id}">${['confirmed', 'packed', 'shipped'].map(x => `<option ${x === o.status ? 'selected' : ''}>${x}`).join('')}</select></tr>`).join('')}</table></div>`;
+    </div><div class="ap" data-p="launches"><h2 class="sec2">Drop schedule</h2><p class="mut" style="font-size:12px;margin:-4px 0 8px">Rehearse a drop: set any date and time. Shoppers can only add items after the opening time.</p>
+    <table><tr><th>Launch<th>Opens at<th></tr>${s.drops.map(d => `<tr data-s="${esc(d.name.toLowerCase())}"><td>${esc(d.name)}<td><input type="datetime-local" value="${localInput(d.starts_at)}" data-dtime="${d.id}" aria-label="Opening time of ${esc(d.name)}"><td><button class="btn alt" data-dnow="${d.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Open now</button> <button class="btn alt" data-din="${d.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Opens in 2 min</button></tr>`).join('')}</table>
+    </div><div class="ap" data-p="tools"><h2 class="sec2">Oversell test</h2><p class="mut" style="font-size:12px;margin:-4px 0 8px;max-width:640px">100 shoppers try to take 5 units at the same moment, through the real add-to-cart code. A temporary item is used and removed afterwards.</p>
+    <p><button class="btn" id="st">Run the test</button></p><div id="stres" role="status" style="max-width:560px"></div>
+    </div><div class="ap" data-p="overview">${(() => { const rev = s.drops.reduce((a, d) => a + d.revenue_cents, 0), units = s.drops.reduce((a, d) => a + d.units, 0), low = s.products.filter(p => p.stock <= 3).length; return `<div class="stats"><div><b>${money(rev)}</b><span>Revenue</span></div><div><b>${units}</b><span>Units sold</span></div><div><b>${s.products.length}</b><span>Products</span></div><div><b>${low}</b><span>Low stock (3 or fewer)</span></div></div>`; })()}<h2 class="sec2">Revenue per launch</h2>
+    <table><tr><th>Launch<th>Units<th>Revenue<th>Est. running cost<th>Est. profit</tr>${s.drops.map(d => `<tr data-s="${esc(d.name.toLowerCase())}"><td>${esc(d.name)}<td>${d.units}<td>${money(d.revenue_cents)}<td>${money(s.cost_per_drop_cents)}<td>${money(d.revenue_cents - s.cost_per_drop_cents)}</tr>`).join('')}</table>
+    </div><div class="ap" data-p="products"><h2 class="sec2">Products and stock</h2><p class="mut" style="font-size:12px;margin:-4px 0 8px">Change <b>In stock</b> and shoppers can never buy more than that. <b>Sold</b> and <b>In carts</b> show where the other units are. <b>Oversold</b> must always be 0.</p>
+    <table><tr><th>Item<th>Category<th>Launch<th>Price<th>Sold<th>In carts<th>In stock<th>Oversold<th>Fragile<th></tr>${s.products.map(p => `<tr data-s="${esc((p.name + ' ' + p.category + ' ' + p.drop + ' #' + p.id).toLowerCase())}"><td>${esc(p.name)}<td><select data-pcat="${p.id}" aria-label="Category for ${esc(p.name)}">${cats.map(c => `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select><td><select data-plaunch="${p.id}" aria-label="Launch for ${esc(p.name)}">${s.drops.map(d => `<option value="${d.id}" ${d.id === p.drop_id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select><td>${money(p.price_cents)}<td>${p.sold}<td>${p.held}<td><input type="number" min="0" value="${p.stock}" data-stock="${p.id}" aria-label="Stock for ${esc(p.name)}"><td><b style="color:#15803d">${Math.max(0, -p.stock)}</b><td><input type="checkbox" data-frag="${p.id}" ${p.fragile ? 'checked' : ''} ${/ceramic/i.test(p.category) ? 'disabled title="Items in a Ceramics category are always fragile"' : ''} aria-label="Fragile: ${esc(p.name)}"><td><button class="btn alt" data-del="${p.id}" style="padding:6px 12px;font-size:11px;box-shadow:none">Remove</button></tr>`).join('')}</table>
+    </div><div class="ap" data-p="orders"><h2 class="sec2">Recent orders</h2><table><tr><th>Order<th>Customer<th>Items<th>Drop<th>Total<th>Payment<th>Delivery<th>Status</tr>${s.orders.map(o => `<tr data-s="${esc(('#' + o.id + ' ' + o.email + ' ' + (o.items || '') + ' ' + (o.drops || '') + ' ' + o.status + ' ' + (o.payment_status || '')).toLowerCase())}"><td>#${o.id}<td>${esc(o.email)}<td>${esc(o.items || '')}<td>${esc(o.drops || '')}<td>${money(o.total_cents)}<td>${esc(o.payment_status || 'not recorded')}<td>${o.delivery_method === 'extra_care' ? '<b style="color:#b45309">Extra care</b>' : 'Normal'}<td><select data-status="${o.id}" aria-label="Status for order ${o.id}">${['confirmed', 'packed', 'shipped'].map(x => `<option ${x === o.status ? 'selected' : ''}>${x}`).join('')}</select></tr>`).join('')}</table></div></div>`;
+  const adm = $('.adm'), setTab = k => { adm.dataset.t = k; sessionStorage.atab = k; adm.querySelectorAll('[data-atab]').forEach(b => b.setAttribute('aria-selected', b.dataset.atab === k)); };
+  setTab(adm.dataset.t); adm.querySelectorAll('[data-atab]').forEach(b => b.onclick = () => setTab(b.dataset.atab));
+  $('#asq').oninput = e => {
+    const q = e.target.value.trim().toLowerCase(), n = {};
+    adm.querySelectorAll('tr[data-s]').forEach(tr => { const hit = !q || tr.dataset.s.includes(q); tr.style.display = hit ? '' : 'none'; if (q && hit) { const k = tr.closest('.ap').dataset.p; n[k] = (n[k] || 0) + 1; } });
+    adm.querySelectorAll('[data-c]').forEach(b => b.textContent = q ? ` (${n[b.dataset.c] || 0})` : '');
+    if (q && !n[adm.dataset.t]) { const best = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; if (best) setTab(best); }
+  };
   let photo = '';
   $('#np input[name=category]').oninput = e => { if (/ceramic/i.test(e.target.value)) $('#npfrag').checked = true; };
   $('#npimg').onchange = async e => {
@@ -760,6 +877,18 @@ async function admin() {
       msg.textContent = 'Restored: ' + Object.entries(r.restored).map(([k, v]) => `${v} ${k.replace('_', ' ')}`).join(', ') + '.'; toast('Backup restored.');
     } catch (err) { msg.textContent = err instanceof SyntaxError ? 'That file is not valid JSON.' : err.message; }
   };
+  $('#st').onclick = async () => {
+    const b = $('#st'), o = $('#stres'); b.disabled = true; o.textContent = 'Running: 100 shoppers at once...';
+    try {
+      const r = await api('/admin/selftest', { method: 'POST', body: {} });
+      o.innerHTML = `<table><tr><td>Units available<td><b>${r.stock}</b></tr><tr><td>Shoppers at the same moment<td><b>${r.buyers}</b></tr><tr><td>Added to cart<td><b>${r.bought}</b></tr><tr><td>Told "sold out"<td><b>${r.soldOut}</b></tr><tr><td>Stock left afterwards<td><b>${r.stockAfter}</b></tr><tr><td>Oversold units<td><b style="color:${r.oversold ? '#dc2626' : '#15803d'}">${r.oversold}</b> ${r.oversold ? 'FAILED' : 'PASSED'}</tr><tr><td>Time for all ${r.buyers}<td>${r.ms} ms</tr></table>`;
+    } catch (err) { o.textContent = err.message; }
+    b.disabled = false;
+  };
+  $('#samp').onclick = async () => {
+    const m = $('#sampmsg'); m.textContent = 'Adding...';
+    try { const r = await api('/admin/sample-catalog', { method: 'POST', body: {} }); m.textContent = r.added ? `Added ${r.added} products.` : 'The sample products are already there.'; toast(m.textContent); setTimeout(route, 900); } catch (err) { m.textContent = err.message; }
+  };
   $('#nc').onsubmit = async e => {
     e.preventDefault();
     try { await api('/admin/categories', { method: 'POST', body: { name: new FormData(e.target).get('name') } }); toast('Category added.'); route(); } catch (err) { toast(err.message); }
@@ -773,6 +902,11 @@ async function admin() {
 async function delCategory(name) {
   if (!confirm(`Delete the category "${name}"?`)) return;
   try { await api('/admin/categories/delete', { method: 'POST', body: { name } }); toast('Category deleted.'); } catch (err) { toast(err.message); }
+  route();
+}
+const localInput = iso => { const d = new Date(iso), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+async function setDrop(id, minutes) {
+  try { await api('/admin/drops/' + id, { method: 'PATCH', body: { starts_at: new Date(Date.now() + (minutes ? minutes * 60000 : -2000)).toISOString() } }); toast(minutes ? 'The drop opens in 2 minutes.' : 'The drop is open now.'); } catch (err) { toast(err.message); }
   route();
 }
 async function delProduct(id) {
@@ -880,10 +1014,55 @@ document.addEventListener('pointerdown', e => {
 });
 reveal();
 
-const routes = { '': home, shop, product, cart, checkout, order, admin, help, login, signup, account };
+/* ---------- search ---------- */
+const loadOnce = async () => { if (!CUR.P.length) { try { await load(); } catch { } } return CUR.P; };
+const found = (P, q) => { const k = q.toLowerCase().trim(); return k ? P.filter(p => (p.name + ' ' + p.artisan).toLowerCase().includes(k)) : []; };
+$('#sq').addEventListener('focus', loadOnce);
+$('#sq').addEventListener('input', async e => {
+  const q = e.target.value, box = $('#sg'), list = found(await loadOnce(), q).slice(0, 6);
+  box.hidden = !q.trim();
+  box.innerHTML = list.length ? list.map(p => `<a href="#/product/${p.id}">${img(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.artisan)}, ${money(p.price_cents)}</small></span></a>`).join('') + `<a class="all" href="#/search/${encodeURIComponent(q.trim())}">See all results</a>` : '<p>No match. Try another word.</p>';
+});
+$('#sf').addEventListener('submit', e => { e.preventDefault(); const q = $('#sq').value.trim(); if (q) { $('#sg').hidden = true; location.hash = '#/search/' + encodeURIComponent(q); } });
+document.addEventListener('click', e => { if (!e.target.closest('#sf')) $('#sg').hidden = true; });
+addEventListener('hashchange', () => { $('#sg').hidden = true; });
+async function searchPage(arg) {
+  const q = decodeURIComponent(arg || ''); app.innerHTML = skel(3); await load(); const list = found(CUR.P, q);
+  app.innerHTML = `<div class="wrap"><h1 class="ttl">Search</h1><p class="crumb">${list.length} result${list.length === 1 ? '' : 's'} for "${esc(q)}"</p>${list.length ? `<div class="cards">${list.map(p => card(p, true)).join('')}</div>` : '<p style="text-align:center">Nothing matched. Try <a href="#/shop/Ceramics">Ceramics</a>, <a href="#/shop/Textiles">Textiles</a> or <a href="#/shop">see everything</a>.</p>'}</div>`;
+}
+
+/* ---------- live chat ---------- */
+const CHAT_CHIPS = ['When is the next drop?', 'Check my order', 'Extra care delivery', 'How does payment work?', 'How long is my cart held?'];
+const chatBtn = document.createElement('button'); chatBtn.id = 'chat-b'; chatBtn.setAttribute('aria-label', 'Open live chat'); chatBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.2A8 8 0 1121 12z"/></svg>Chat';
+const chat = document.createElement('div'); chat.id = 'chat'; chat.hidden = true; chat.setAttribute('role', 'dialog'); chat.setAttribute('aria-label', 'Live chat');
+chat.innerHTML = '<div class="ch-h"><div><b>FASCO Assistant</b><small id="ch-mode">Ask about drops, stock, delivery and orders</small></div><button id="ch-x" aria-label="Close chat">&times;</button></div><div id="ch-m" aria-live="polite"></div><div id="ch-c"></div><form id="ch-f"><input id="ch-i" maxlength="400" placeholder="Type your question" aria-label="Your message" autocomplete="off"><button class="btn">Send</button></form>';
+document.body.append(chatBtn, chat);
+let chatLog = []; try { chatLog = JSON.parse(sessionStorage.chat || '[]'); } catch { }
+const chatSave = () => { sessionStorage.chat = JSON.stringify(chatLog.slice(-30)); };
+function chatAdd(role, text, typing) { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'me' : 'bot') + (typing ? ' typing' : ''); d.textContent = text; $('#ch-m').appendChild(d); $('#ch-m').scrollTop = 1e6; return d; }
+function chatChips(list) { const c = $('#ch-c'); c.innerHTML = ''; (list || []).forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => chatSend(t); c.appendChild(b); }); }
+function openChat() {
+  chat.hidden = false; chatBtn.hidden = true;
+  if (!$('#ch-m').children.length) { if (!chatLog.length) chatLog.push({ role: 'assistant', text: 'Hi! I am the FASCO assistant. Ask me about the next drop, stock and prices, delivery, payment, or an order number.' }); chatLog.forEach(m => chatAdd(m.role, m.text)); if (chatLog.length < 3) chatChips(CHAT_CHIPS); }
+  $('#ch-i').focus();
+}
+async function chatSend(text) {
+  text = text.trim(); if (!text) return; chatChips([]); chatAdd('user', text); chatLog.push({ role: 'user', text });
+  const wait = chatAdd('bot', 'Typing...', true);
+  try {
+    const r = await api('/chat', { method: 'POST', body: { message: text, history: chatLog.slice(-8, -1) } });
+    wait.remove(); chatAdd('bot', r.reply); chatLog.push({ role: 'assistant', text: r.reply }); chatChips(r.chips); $('#ch-mode').textContent = r.mode === 'ai' ? 'AI assistant' : 'Automatic answers about drops, stock and orders';
+  } catch (err) { wait.remove(); chatAdd('bot', 'Sorry, I could not answer just now. ' + err.message); }
+  chatSave();
+}
+chatBtn.onclick = openChat; $('#ch-x').onclick = () => { chat.hidden = true; chatBtn.hidden = false; };
+$('#ch-f').onsubmit = e => { e.preventDefault(); const i = $('#ch-i'), t = i.value; i.value = ''; chatSend(t); };
+chat.addEventListener('keydown', e => { if (e.key === 'Escape') $('#ch-x').click(); });
+
+const routes = { '': home, drops: dropsPage, search: searchPage, shop, product, cart, checkout, order, admin, help, login, signup, account };
 async function route() {
   const [, p = '', arg] = location.hash.split('/');
-  clearInterval(timer); clearInterval(railTimer); progress(true);
+  clearInterval(timer); clearInterval(railTimer); clearInterval(pollTimer); progress(true);
   try { await (routes[p] || home)(arg); }
   catch (e) { if (/admin key/.test(e.message)) delete sessionStorage.k; app.innerHTML = `<div class="page"><p class="err">${esc(e.message)}</p></div>`; }
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
@@ -893,14 +1072,19 @@ async function route() {
 addEventListener('hashchange', () => { route(); scrollTo({ top: 0, behavior: 'instant' }); });
 api('/auth/me').then(r => setMe(r.user)).catch(() => {}).finally(() => { renderAuth(); route(); });
 
+// "Undo" in the message after adding: takes the same units out of the cart again
+async function undoAdd(id, n) {
+  try { for (let i = 0; i < n; i++) await api(`/cart/${cartId}/remove`, { method: 'POST', body: { productId: +id, all: false } }); toast('Cancelled. The item is back in the shop.'); } catch (err) { toast(err.message); }
+  route();
+}
 async function addToCart(id, n = 1, btn) {
   let ok = 0;
-  try { for (let i = 0; i < n; i++) { await api(`/cart/${cartId}/add`, { method: 'POST', body: { productId: +id } }); ok++; } toast(`Added ${ok} to your cart. We hold it for 10 minutes.`); fly(btn); }
+  try { for (let i = 0; i < n; i++) { await api(`/cart/${cartId}/add`, { method: 'POST', body: { productId: +id } }); ok++; } toast(`Added ${ok} to your cart. We hold it for 10 minutes.`, () => undoAdd(id, ok)); fly(btn); }
   catch (err) { toast(ok ? `Added ${ok}. ${err.message}` : err.message); }
   route();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-cq],[data-crm],[data-delcat],[data-del],[data-after],[data-add],[data-addn],[data-q],[data-rail],[data-tab],[data-fcat],[data-fprice],[data-top]'); if (!t) return;
+  const t = e.target.closest('[data-chat],[data-dnow],[data-din],[data-cq],[data-crm],[data-delcat],[data-del],[data-after],[data-add],[data-addn],[data-q],[data-rail],[data-tab],[data-fcat],[data-fdrop],[data-fprice],[data-top]'); if (!t) return;
   const d = t.dataset;
   if (d.delcat) delCategory(d.delcat);
   else if (d.del) delProduct(d.del);
@@ -908,10 +1092,13 @@ document.addEventListener('click', e => {
   else if (d.add) addToCart(d.add, 1, t);
   else if (d.addn) addToCart(d.addn, +$('#q').textContent, t);
   else if (d.q) { const q = $('#q'), max = +$('[data-max]').dataset.max; q.textContent = Math.max(1, Math.min(max, +q.textContent + +d.q)); }
+  else if (d.chat !== undefined) openChat();
+  else if (d.dnow || d.din) setDrop(d.dnow || d.din, d.din ? 2 : 0);
   else if (d.cq) cartAct(d.pid, +d.cq);
   else if (d.crm) cartAct(d.crm, 0);
   else if (d.rail) $('#rail').scrollBy({ left: d.rail * 290, behavior: 'smooth' });
   else if (d.tab !== undefined) { ARR = d.tab; renderArr(); swap('#arr .cards'); }
+  else if (d.fdrop !== undefined) { F.drop = +d.fdrop; renderShop(); swap('#shopbody .cards'); }
   else if (d.fcat !== undefined) { F.cat = d.fcat; renderShop(); swap('#shopbody .cards'); }
   else if (d.fprice !== undefined) { F.price = +d.fprice; renderShop(); swap('#shopbody .cards'); }
   else if ('top' in d) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -924,6 +1111,9 @@ document.addEventListener('change', async e => {
       const to = t.value.trim();
       if (to && to !== t.dataset.catold) { await api('/admin/categories', { method: 'PATCH', body: { from: t.dataset.catold, to } }); toast('Category renamed.'); route(); } else t.value = t.dataset.catold;
     }
+    if (t.dataset.dtime) { await api('/admin/drops/' + t.dataset.dtime, { method: 'PATCH', body: { starts_at: new Date(t.value).toISOString() } }); toast('Opening time saved.'); }
+    if (t.dataset.plaunch) { await api('/admin/products/' + t.dataset.plaunch + '/launch', { method: 'PATCH', body: { drop_id: +t.value } }); toast('Moved to that launch.'); route(); }
+    if (t.dataset.vis !== undefined) { await api('/admin/categories/visibility', { method: 'PATCH', body: { name: t.dataset.vis, hidden: !t.checked } }); toast(t.checked ? 'Shown in the store.' : 'Hidden from the store.'); }
     if (t.dataset.frag) { await api('/admin/products/' + t.dataset.frag + '/fragile', { method: 'PATCH', body: { fragile: t.checked } }); toast('Updated.'); }
     if (t.dataset.pcat) { await api('/admin/products/' + t.dataset.pcat + '/category', { method: 'PATCH', body: { category: t.value } }); toast('Category updated.'); route(); }
     if (t.dataset.stock) await api('/admin/products/' + t.dataset.stock, { method: 'PATCH', body: { stock: +t.value } });

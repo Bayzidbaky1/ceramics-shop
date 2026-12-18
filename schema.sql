@@ -19,3 +19,4 @@ CREATE TABLE IF NOT EXISTS categories(name text PRIMARY KEY);
 INSERT INTO categories(name) SELECT DISTINCT artisan FROM products ON CONFLICT DO NOTHING;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS fragile boolean DEFAULT false;
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_method text;
+ALTER TABLE categories ADD COLUMN IF NOT EXISTS hidden boolean DEFAULT false;

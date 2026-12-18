@@ -4,7 +4,7 @@ const { bad } = require('./auth');
 // Fixed lists of tables and columns: nothing from an uploaded file is ever used as an SQL name.
 const TABLES = [
   ['drops', ['id', 'name', 'starts_at']],
-  ['categories', ['name']],
+  ['categories', ['name', 'hidden']],
   ['products', ['id', 'drop_id', 'name', 'artisan', 'price_cents', 'stock', 'image', 'image_type', 'fragile']],
   ['customers', ['id', 'name', 'email']],
   ['users', ['id', 'name', 'email', 'password_hash', 'created_at']],

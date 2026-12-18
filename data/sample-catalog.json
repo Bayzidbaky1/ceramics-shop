@@ -1,0 +1,110 @@
+{
+ "launches": [
+  {
+   "name": "Artisan Collection",
+   "starts_at": "2026-11-28T19:00:00+09:00"
+  },
+  {
+   "name": "Saturday Drop",
+   "starts_at": "2026-12-19T19:00:00+09:00"
+  }
+ ],
+ "products": [
+  {
+   "name": "Blue Floral Vase",
+   "category": "Ceramics",
+   "price": 48,
+   "stock": 6,
+   "launch": "Artisan Collection",
+   "fragile": true
+  },
+  {
+   "name": "Celadon Tea Bowl",
+   "category": "Ceramics",
+   "price": 26,
+   "stock": 10,
+   "launch": "Artisan Collection",
+   "fragile": true
+  },
+  {
+   "name": "Speckled Stoneware Mug",
+   "category": "Ceramics",
+   "price": 22,
+   "stock": 14,
+   "launch": "Artisan Collection",
+   "fragile": true
+  },
+  {
+   "name": "Hand-thrown Serving Bowl",
+   "category": "Ceramics",
+   "price": 58,
+   "stock": 5,
+   "launch": "Artisan Collection",
+   "fragile": true
+  },
+  {
+   "name": "Terracotta Planter",
+   "category": "Ceramics",
+   "price": 34,
+   "stock": 8,
+   "launch": "Artisan Collection",
+   "fragile": true
+  },
+  {
+   "name": "Glazed Water Pitcher",
+   "category": "Ceramics",
+   "price": 44,
+   "stock": 4,
+   "launch": "Saturday Drop",
+   "fragile": true
+  },
+  {
+   "name": "Indigo Diamond Throw",
+   "category": "Textiles",
+   "price": 88,
+   "stock": 6,
+   "launch": "Artisan Collection",
+   "fragile": false
+  },
+  {
+   "name": "Terracotta Linen Napkins",
+   "category": "Textiles",
+   "price": 32,
+   "stock": 12,
+   "launch": "Artisan Collection",
+   "fragile": false
+  },
+  {
+   "name": "Handwoven Table Runner",
+   "category": "Textiles",
+   "price": 46,
+   "stock": 9,
+   "launch": "Artisan Collection",
+   "fragile": false
+  },
+  {
+   "name": "Ikat Cushion Cover",
+   "category": "Textiles",
+   "price": 38,
+   "stock": 10,
+   "launch": "Saturday Drop",
+   "fragile": false
+  },
+  {
+   "name": "Woven Cotton Blanket",
+   "category": "Textiles",
+   "price": 96,
+   "stock": 3,
+   "launch": "Saturday Drop",
+   "fragile": false
+  },
+  {
+   "name": "Striped Tea Towel Set",
+   "category": "Textiles",
+   "price": 24,
+   "stock": 15,
+   "launch": "Artisan Collection",
+   "fragile": false
+  }
+ ]
+}
